@@ -1,0 +1,662 @@
+<!doctype html>
+<!-- © جميع الحقوق محفوظة — تصميم وإعداد معلمة الرياضيات أ/ لطفية الطلحي — متوسطة السيل الصغير -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="أ/ لطفية الطلحي — متوسطة السيل الصغير">
+<meta name="copyright" content="© جميع الحقوق محفوظة — تصميم وإعداد معلمة الرياضيات أ/ لطفية الطلحي — متوسطة السيل الصغير">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر التحويلات الهندسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F7FB; --surface:#FFFFFF; --ink:#1B2440; --muted:#59647F; --line:#D6DEEA;
+  --grid:#E4EAF3; --gridStrong:#C3CEDF; --axis:#1B2440;
+  --orig:#0E8478; --origSoft:rgba(14,132,120,.16);
+  --img:#C23A6B; --imgSoft:rgba(194,58,107,.15);
+  --mark:#E9A913; --markSoft:rgba(233,169,19,.35);
+  --ok:#1D8048; --okSoft:rgba(29,128,72,.12); --bad:#C0392B; --badSoft:rgba(192,57,43,.1);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#111725; --surface:#192132; --ink:#E7ECF6; --muted:#9BA6C0; --line:#2B3550;
+    --grid:#212A3E; --gridStrong:#36425E; --axis:#CBD4E8;
+    --orig:#38C3B3; --origSoft:rgba(56,195,179,.18);
+    --img:#F26E9D; --imgSoft:rgba(242,110,157,.17);
+    --mark:#F5C243; --markSoft:rgba(245,194,67,.35);
+    --ok:#4CC37E; --okSoft:rgba(76,195,126,.14); --bad:#F07467; --badSoft:rgba(240,116,103,.13);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111725; --surface:#192132; --ink:#E7ECF6; --muted:#9BA6C0; --line:#2B3550;
+  --grid:#212A3E; --gridStrong:#36425E; --axis:#CBD4E8;
+  --orig:#38C3B3; --origSoft:rgba(56,195,179,.18);
+  --img:#F26E9D; --imgSoft:rgba(242,110,157,.17);
+  --mark:#F5C243; --markSoft:rgba(245,194,67,.35);
+  --ok:#4CC37E; --okSoft:rgba(76,195,126,.14); --bad:#F07467; --badSoft:rgba(240,116,103,.13);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Readex Pro","Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.65;font-size:16px}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{font-size:clamp(1.4rem,4.4vw,2rem);margin:0;font-weight:700;line-height:1.3}
+header p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.switches{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;font-weight:500;padding:6px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg.small button{padding:4px 12px;min-height:34px;font-size:.9rem}
+
+.lab{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:880px){.lab{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start}.board{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px 10px 6px}
+.board svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:6px 8px 4px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block}
+.sw.o{background:var(--origSoft);border:2px solid var(--orig)}
+.sw.i{background:var(--imgSoft);border:2px solid var(--img)}
+.warn{margin:4px 8px 6px;padding:8px 12px;border-radius:10px;background:var(--badSoft);color:var(--bad);font-size:.9rem}
+
+.panel{display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs button{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 6px;font-size:1.08rem;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--img);background:var(--imgSoft);color:var(--img)}
+.tabs.four{grid-template-columns:repeat(4,1fr)}
+.tabs.four button{font-size:1rem;padding:10px 4px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fl{font-weight:600;font-size:.95rem;margin:0 0 6px}
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.stepper:last-child{margin-bottom:0}
+.stepper .name{min-width:84px;font-weight:600}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:1.4rem;cursor:pointer;line-height:1}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper output{min-width:44px;text-align:center;font-size:1.35rem;font-weight:700}
+.stepper small{color:var(--muted);flex-basis:100%;font-size:.82rem;margin-top:-4px}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.choice:last-child{margin-bottom:0}
+.choice button{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:500;min-height:44px}
+.choice button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.note{margin:6px 0 0;color:var(--muted);font-size:.88rem}
+
+.rule{background:var(--surface);border:1px solid var(--line);border-inline-start:6px solid var(--mark);border-radius:16px;padding:12px 16px}
+.rule .fl{color:var(--muted);font-weight:500;margin:0}
+#rule{font-size:clamp(1.25rem,4.6vw,1.6rem);font-weight:700;margin:2px 0 4px}
+#ruleNote{margin:0;font-size:.92rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:500;min-height:46px}
+.actions button.primary{background:var(--img);border-color:var(--img);color:#fff;font-weight:600;padding-inline:20px}
+.check{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.95rem}
+.check input{width:20px;height:20px;accent-color:var(--img)}
+
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th{font-weight:500;color:var(--muted);font-size:.85rem;text-align:start;padding:0 8px 6px}
+td{padding:2px}
+.rowbtn{width:100%;text-align:start;border:0;background:transparent;padding:8px;border-radius:10px;cursor:pointer;font-weight:500}
+tr.sel .rowbtn{background:var(--markSoft)}
+td.im{padding:8px;color:var(--img);font-weight:600}
+td.og .rowbtn{color:var(--orig)}
+tr.sel td.im{background:var(--markSoft);border-radius:10px}
+#calc{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:1.02rem}
+#calc small{display:block;color:var(--muted);font-size:.82rem}
+.insight{margin:0;padding:12px 16px;border-radius:16px;background:var(--origSoft);font-size:.95rem}
+.insight b{display:block;margin-top:6px}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score span{font-weight:600}
+.qkind{font-size:1.15rem;font-weight:700;margin:0 0 4px}
+.qtext{margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 14px;cursor:pointer;font-weight:500;min-height:48px}
+.opts button.right{border-color:var(--ok);background:var(--okSoft)}
+.opts button.wrong{border-color:var(--bad);background:var(--badSoft)}
+.ans{display:grid;gap:8px;margin-bottom:12px}
+.ans-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;border:1.5px solid transparent}
+.ans-row b{color:var(--img);min-width:28px;font-size:1.1rem}
+.ans-row select{min-height:42px;min-width:64px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 8px;font-size:1.05rem}
+.ans-row.right{border-color:var(--ok);background:var(--okSoft)}
+.ans-row.wrong{border-color:var(--bad);background:var(--badSoft)}
+.ans-row em{font-style:normal;font-size:.9rem;color:var(--muted)}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:46px}
+.btn.primary{background:var(--img);border-color:var(--img);color:#fff}
+#feedback:not(:empty){margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper)}
+#feedback .good{color:var(--ok);font-weight:700}
+#feedback .no{color:var(--bad);font-weight:700}
+
+svg .lbl{font-family:"Readex Pro",Tahoma,sans-serif;direction:rtl}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>مختبر التحويلات الهندسية</h1>
+      <p>جرّبي الانسحاب والانعكاس والدوران بنفسك على المستوى الإحداثي</p>
+    </div>
+    <div class="switches">
+      <div class="seg" role="group" aria-label="الوضع">
+        <button data-mode="explore">استكشاف</button>
+        <button data-mode="challenge">تحدٍّ</button>
+      </div>
+      <div class="seg small" role="group" aria-label="شكل الأرقام">
+        <button data-digits="ar">١٢٣</button>
+        <button data-digits="en">123</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lab">
+    <div class="board">
+      <svg id="svg" viewBox="-9.3 -9.3 18.6 18.6" dir="ltr" role="img" aria-label="المستوى الإحداثي">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/>
+          </marker>
+          <marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style="fill:var(--mark)"/>
+          </marker>
+        </defs>
+        <g id="grid"></g>
+        <g id="scene"></g>
+      </svg>
+      <div class="legend">
+        <span><i class="sw o"></i><span id="lgO">الشكل الأصلي (اسحبي رؤوسه)</span></span>
+        <span><i class="sw i"></i>الصورة</span>
+      </div>
+      <div class="warn" id="warn" hidden>جزء من الصورة خرج من حدود المستوى. جرّبي قيمة أصغر أو حرّكي الشكل.</div>
+    </div>
+
+    <!-- استكشاف -->
+    <section class="panel" id="explore">
+      <div class="tabs" role="group" aria-label="نوع التحويل">
+        <button data-type="translate">انسحاب</button>
+        <button data-type="reflect">انعكاس</button>
+        <button data-type="rotate">دوران</button>
+      </div>
+
+      <div class="box" id="ctl-translate">
+        <div class="stepper">
+          <span class="name">أفقيًا</span>
+          <button data-step="tx" data-d="-1" aria-label="إنقاص الانسحاب الأفقي">−</button>
+          <output id="txv"></output>
+          <button data-step="tx" data-d="1" aria-label="زيادة الانسحاب الأفقي">+</button>
+          <small>موجب: إلى اليمين، سالب: إلى اليسار</small>
+        </div>
+        <div class="stepper">
+          <span class="name">رأسيًا</span>
+          <button data-step="ty" data-d="-1" aria-label="إنقاص الانسحاب الرأسي">−</button>
+          <output id="tyv"></output>
+          <button data-step="ty" data-d="1" aria-label="زيادة الانسحاب الرأسي">+</button>
+          <small>موجب: إلى أعلى، سالب: إلى أسفل</small>
+        </div>
+      </div>
+
+      <div class="box" id="ctl-reflect" hidden>
+        <p class="fl">محور الانعكاس</p>
+        <div class="choice">
+          <button data-axis="x">حول محور السينات</button>
+          <button data-axis="y">حول محور الصادات</button>
+        </div>
+      </div>
+
+      <div class="box" id="ctl-rotate" hidden>
+        <p class="fl">زاوية الدوران</p>
+        <div class="choice">
+          <button data-angle="90"></button>
+          <button data-angle="180"></button>
+          <button data-angle="270"></button>
+        </div>
+        <p class="fl">الاتجاه</p>
+        <div class="choice">
+          <button data-dir="ccw">عكس اتجاه عقارب الساعة</button>
+          <button data-dir="cw">مع اتجاه عقارب الساعة</button>
+        </div>
+        <p class="note" id="centerNote"></p>
+      </div>
+
+      <div class="rule">
+        <p class="fl">القاعدة</p>
+        <div id="rule"></div>
+        <p id="ruleNote"></p>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="play">شغّلي الحركة</button>
+        <button id="shapeBtn"></button>
+        <button id="resetBtn">أعيدي الشكل لمكانه</button>
+      </div>
+      <label class="check"><input type="checkbox" id="helpers" checked> أظهري خطوط المساعدة</label>
+
+      <div class="box">
+        <table>
+          <thead><tr><th>الرأس (اضغطي لاختياره)</th><th>صورته</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p id="calc"></p>
+      </div>
+
+      <p class="insight" id="insight"></p>
+      <p class="hint">اسحبي أي رأس من رؤوس الشكل الأخضر على الشبكة، وشوفي كيف تتغير الصورة والإحداثيات مباشرة.</p>
+    </section>
+
+    <!-- تحدٍّ -->
+    <section class="panel" id="challenge" hidden>
+      <div class="tabs four" role="group" aria-label="درس التحدي">
+        <button data-chtype="translate">انسحاب</button>
+        <button data-chtype="reflect">انعكاس</button>
+        <button data-chtype="rotate">دوران</button>
+        <button data-chtype="mix">منوّع</button>
+      </div>
+      <div class="score"><span id="score"></span><button class="btn" id="newQ">سؤال جديد</button></div>
+      <div class="box">
+        <p class="qkind" id="qkind"></p>
+        <p class="qtext" id="qtext"></p>
+        <div id="qbody"></div>
+        <div id="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const svg=$('#svg');
+const LET=['أ','ب','ج','د'];
+const RANGE=8;
+const AR='٠١٢٣٤٥٦٧٨٩';
+const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SHAPES={tri:[[1,1],[4,2],[2,5]],quad:[[1,1],[5,2],[4,5],[1,4]]};
+
+const st={mode:'explore',digits:'ar',type:'translate',tx:3,ty:-2,axis:'x',angle:90,dir:'ccw',
+  shape:'tri',pts:SHAPES.tri.map(p=>p.slice()),helpers:true,sel:0,anim:null,drag:-1,
+  ch:null,chType:'translate',animId:0,score:{right:0,total:0}};
+
+/* ---------- أرقام ونصوص ---------- */
+function dig(n){const s=String(Math.abs(n));return st.digits==='ar'?s.replace(/\d/g,c=>AR[c]):s;}
+function num(n){n=n+0;if(n<0)return st.digits==='ar'?'−'+dig(n):'\u2066−'+dig(n)+'\u2069';return dig(n);}
+function pair(p){return '('+num(p[0])+'، '+num(p[1])+')';}
+function wrapNeg(v){return v<0?'('+num(v)+')':num(v);}
+function units(n){n=Math.abs(n);return n===1?'وحدة واحدة':n===2?'وحدتين':dig(n)+' وحدات';}
+function ccw(T){return T.dir==='ccw'?T.angle:(360-T.angle)%360;}
+
+/* ---------- التحويلات ---------- */
+function tf(p,T){
+  const x=p[0],y=p[1];let r;
+  if(T.type==='translate')r=[x+T.tx,y+T.ty];
+  else if(T.type==='reflect')r=T.axis==='x'?[x,-y]:[-x,y];
+  else{const a=ccw(T);r=a===90?[-y,x]:a===180?[-x,-y]:a===270?[y,-x]:[x,y];}
+  return [r[0]+0,r[1]+0];
+}
+function tfPart(p,T,t){
+  const x=p[0],y=p[1];
+  if(T.type==='translate')return [x+T.tx*t,y+T.ty*t];
+  if(T.type==='reflect')return T.axis==='x'?[x,y*(1-2*t)]:[x*(1-2*t),y];
+  const th=(T.dir==='ccw'?1:-1)*T.angle*Math.PI/180*t;
+  return [x*Math.cos(th)-y*Math.sin(th),x*Math.sin(th)+y*Math.cos(th)];
+}
+function curT(){return {type:st.type,tx:st.tx,ty:st.ty,axis:st.axis,angle:st.angle,dir:st.dir};}
+
+function ruleStr(T){
+  const add=(v,k)=>k===0?v:v+' '+(k>0?'+':'−')+' '+dig(k);
+  if(T.type==='translate')return '(س، ص) ← ('+add('س',T.tx)+'، '+add('ص',T.ty)+')';
+  if(T.type==='reflect')return T.axis==='x'?'(س، ص) ← (س، −ص)':'(س، ص) ← (−س، ص)';
+  const a=ccw(T);
+  return a===90?'(س، ص) ← (−ص، س)':a===180?'(س، ص) ← (−س، −ص)':'(س، ص) ← (ص، −س)';
+}
+function ruleNote(T){
+  if(T.type==='translate')return 'نضيف مقدار الانسحاب الأفقي إلى الإحداثي السيني، والرأسي إلى الإحداثي الصادي.';
+  if(T.type==='reflect')return T.axis==='x'?'يبقى الإحداثي السيني كما هو، وتتغير إشارة الإحداثي الصادي.':'يبقى الإحداثي الصادي كما هو، وتتغير إشارة الإحداثي السيني.';
+  const a=ccw(T);let s;
+  if(a===90)s='نبدّل مكاني الإحداثيين، ثم نغيّر إشارة الإحداثي الأول.';
+  else if(a===180)s='نغيّر إشارة الإحداثيين كليهما.';
+  else s='نبدّل مكاني الإحداثيين، ثم نغيّر إشارة الإحداثي الثاني.';
+  if(T.dir==='cw'&&T.angle!==180)s+=' (يساوي دوران '+dig(ccw(T))+'° عكس اتجاه عقارب الساعة)';
+  return s;
+}
+function descr(T){
+  if(T.type==='translate'){
+    const parts=[];
+    if(T.tx)parts.push(units(T.tx)+(T.tx>0?' إلى اليمين':' إلى اليسار'));
+    if(T.ty)parts.push(units(T.ty)+(T.ty>0?' إلى أعلى':' إلى أسفل'));
+    return 'انسحاب '+parts.join(' و');
+  }
+  if(T.type==='reflect')return T.axis==='x'?'انعكاس حول محور السينات':'انعكاس حول محور الصادات';
+  if(T.angle===180)return 'دوران بزاوية '+dig(180)+'° حول نقطة الأصل';
+  return 'دوران بزاوية '+dig(T.angle)+'° '+(T.dir==='ccw'?'عكس':'مع')+' اتجاه عقارب الساعة حول نقطة الأصل';
+}
+const INSIGHT={
+  translate:()=>'في الانسحاب تتحرك كل نقطة المسافة نفسها وفي الاتجاه نفسه، والصورة مطابقة للأصل تمامًا: نفس الشكل والقياس والاتجاه.<b>سؤال للتفكير: أي انسحاب يُرجع الصورة إلى مكان الشكل الأصلي؟</b>',
+  reflect:()=>'في الانعكاس تبعد كل نقطة وصورتها البُعد نفسه عن محور الانعكاس، والقطعة الواصلة بينهما عمودية عليه. الصورة مطابقة للأصل لكنها مقلوبة.<b>سؤال للتفكير: إذا وقع أحد الرؤوس على محور الانعكاس نفسه، أين تكون صورته؟ اسحبيه وجرّبي.</b>',
+  rotate:()=>'في الدوران يبقى بُعد كل نقطة عن مركز الدوران ثابتًا، وتدور كل النقاط بالزاوية نفسها، والصورة مطابقة للأصل.<b>سؤال للتفكير: قارني دوران '+dig(90)+'° مع اتجاه عقارب الساعة بدوران '+dig(270)+'° عكسه. ماذا تلاحظين؟</b>'
+};
+
+/* ---------- الرسم ---------- */
+function drawGrid(){
+  let s='';
+  for(let i=-RANGE;i<=RANGE;i++){
+    const strong=true;
+    s+=`<line x1="${i}" y1="${-RANGE-.5}" x2="${i}" y2="${RANGE+.5}" style="stroke:var(${strong?'--gridStrong':'--grid'});stroke-width:${strong?.035:.025}"/>`;
+    s+=`<line x1="${-RANGE-.5}" y1="${i}" x2="${RANGE+.5}" y2="${i}" style="stroke:var(${strong?'--gridStrong':'--grid'});stroke-width:${strong?.035:.025}"/>`;
+  }
+  s+=`<line x1="${-RANGE-.7}" y1="0" x2="${RANGE+.7}" y2="0" style="stroke:var(--axis);stroke-width:.06" marker-end="url(#ah)" marker-start="url(#ah)"/>`;
+  s+=`<line x1="0" y1="${RANGE+.7}" x2="0" y2="${-RANGE-.7}" style="stroke:var(--axis);stroke-width:.06" marker-end="url(#ah)" marker-start="url(#ah)"/>`;
+  for(let i=-RANGE;i<=RANGE;i++){
+    if(i===0)continue;
+    s+=`<text class="lbl" x="${i}" y=".72" font-size=".44" text-anchor="middle" style="fill:var(--muted)">${num(i)}</text>`;
+    s+=`<text class="lbl" x="-.6" y="${-i}" font-size=".44" text-anchor="middle" dominant-baseline="central" style="fill:var(--muted)">${num(i)}</text>`;
+  }
+  s+=`<text class="lbl" x="-.35" y=".72" font-size=".5" text-anchor="end" style="fill:var(--muted)">و</text>`;
+  s+=`<text class="lbl" x="${RANGE+.55}" y="-.4" font-size=".6" font-weight="700" text-anchor="middle" style="fill:var(--ink)">س</text>`;
+  s+=`<text class="lbl" x=".5" y="${-RANGE-.45}" font-size=".6" font-weight="700" text-anchor="middle" style="fill:var(--ink)">ص</text>`;
+  $('#grid').innerHTML=s;
+}
+const P=p=>`${p[0]},${-p[1]}`;
+function shapeSVG(pts,kind,opt={}){
+  const col=kind==='orig'?'--orig':'--img', soft=kind==='orig'?'--origSoft':'--imgSoft';
+  let s=`<polygon points="${pts.map(P).join(' ')}" style="fill:var(${soft});stroke:var(${col});stroke-width:.08;stroke-linejoin:round${opt.dashed?';stroke-dasharray:.25 .18':''}"/>`;
+  if(opt.noVerts)return s;
+  const c=pts.reduce((a,p)=>[a[0]+p[0]/pts.length,a[1]+p[1]/pts.length],[0,0]);
+  pts.forEach((p,i)=>{
+    if(opt.sel===i)s+=`<circle cx="${p[0]}" cy="${-p[1]}" r=".42" style="fill:var(--markSoft);stroke:var(--mark);stroke-width:.06"/>`;
+    s+=`<circle cx="${p[0]}" cy="${-p[1]}" r=".26" style="fill:var(${col});stroke:var(--surface);stroke-width:.06"/>`;
+    let dx=p[0]-c[0],dy=p[1]-c[1];const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+    const lx=p[0]+dx*.72,ly=p[1]+dy*.72;
+    s+=`<text class="lbl" x="${lx}" y="${-ly}" font-size=".66" font-weight="700" text-anchor="middle" dominant-baseline="central" style="fill:var(${col});stroke:var(--surface);stroke-width:.14;paint-order:stroke">${LET[i]}${kind==='img'?'′':''}</text>`;
+    if(opt.drag)s+=`<circle data-i="${i}" cx="${p[0]}" cy="${-p[1]}" r=".9" fill="transparent" style="cursor:grab"/>`;
+  });
+  return s;
+}
+function shorten(a,b,d){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);if(L<2*d+.05)return null;return [[a[0]+dx/L*d,a[1]+dy/L*d],[b[0]-dx/L*d,b[1]-dy/L*d]];}
+function line(a,b,cls,extra=''){return `<line x1="${a[0]}" y1="${-a[1]}" x2="${b[0]}" y2="${-b[1]}" ${cls} ${extra}/>`;}
+const HL='style="stroke:var(--muted);stroke-width:.05;stroke-dasharray:.18 .14"';
+const MK='style="stroke:var(--mark);stroke-width:.07"';
+function tag(x,y,t,col='--ink'){return `<text class="lbl" x="${x}" y="${-y}" font-size=".46" font-weight="700" text-anchor="middle" dominant-baseline="central" style="fill:var(${col});stroke:var(--surface);stroke-width:.12;paint-order:stroke">${t}</text>`;}
+
+function helpersSVG(pts,img,T,sel){
+  let s='';
+  if(T.type==='translate'){
+    pts.forEach((p,i)=>{const sh=shorten(p,img[i],.3);if(sh)s+=line(sh[0],sh[1],'style="stroke:var(--muted);stroke-width:.05"','marker-end="url(#ah)"');});
+    const p=pts[sel],q=img[sel];
+    if(T.tx){s+=line(p,[q[0],p[1]],MK);s+=tag((p[0]+q[0])/2,p[1]+(T.ty>0?-.42:.42),dig(T.tx),'--mark');}
+    if(T.ty){s+=line([q[0],p[1]],q,MK);s+=tag(q[0]+(T.tx>=0?.45:-.45),(p[1]+q[1])/2,dig(T.ty),'--mark');}
+  }else if(T.type==='reflect'){
+    if(T.axis==='x')s+=line([-RANGE-.4,0],[RANGE+.4,0],'style="stroke:var(--mark);stroke-width:.16;opacity:.75"');
+    else s+=line([0,-RANGE-.4],[0,RANGE+.4],'style="stroke:var(--mark);stroke-width:.16;opacity:.75"');
+    pts.forEach((p,i)=>{s+=line(p,img[i],HL);});
+    const p=pts[sel];const d=T.axis==='x'?Math.abs(p[1]):Math.abs(p[0]);
+    if(d){
+      if(T.axis==='x'){s+=tag(p[0]+.42,p[1]/2,dig(d),'--mark');s+=tag(p[0]+.42,-p[1]/2,dig(d),'--mark');}
+      else{s+=tag(p[0]/2,p[1]+.42,dig(d),'--mark');s+=tag(-p[0]/2,p[1]+.42,dig(d),'--mark');}
+    }
+  }else{
+    s+=`<circle cx="0" cy="0" r=".24" style="fill:var(--mark)"/>`;
+    const p=pts[sel],q=img[sel],r=Math.hypot(p[0],p[1]);
+    s+=line([0,0],p,HL)+line([0,0],q,HL);
+    if(r>.5){
+      const sg=T.dir==='ccw'?1:-1,th=T.angle*Math.PI/180,a0=Math.atan2(p[1],p[0]);
+      const a1=a0+sg*(th-.32/r);
+      const e=[r*Math.cos(a1),r*Math.sin(a1)];
+      const large=(th-.32/r)>Math.PI?1:0,sweep=sg>0?0:1;
+      s+=`<path d="M${p[0]},${-p[1]} A${r},${r} 0 ${large} ${sweep} ${e[0]},${-e[1]}" style="fill:none;stroke:var(--mark);stroke-width:.08" marker-end="url(#ahm)"/>`;
+      const am=a0+sg*th/2,rl=r+.62;
+      s+=tag(rl*Math.cos(am),rl*Math.sin(am),dig(T.angle)+'°','--mark');
+    }
+  }
+  return s;
+}
+function inRange(pts){return pts.every(p=>Math.abs(p[0])<=RANGE&&Math.abs(p[1])<=RANGE);}
+
+/* ---------- واجهة الاستكشاف ---------- */
+function renderExplore(){
+  const T=curT(),img=st.pts.map(p=>tf(p,T));
+  $$('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===st.type));
+  ['translate','reflect','rotate'].forEach(k=>$('#ctl-'+k).hidden=k!==st.type);
+  $('#txv').textContent=num(st.tx);$('#tyv').textContent=num(st.ty);
+  $$('[data-step]').forEach(b=>{const v=st[b.dataset.step]+ +b.dataset.d;b.disabled=v<-RANGE||v>RANGE;});
+  $$('[data-axis]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.axis===st.axis));
+  $$('[data-angle]').forEach(b=>{b.textContent=dig(+b.dataset.angle)+'°';b.setAttribute('aria-pressed',+b.dataset.angle===st.angle);});
+  $$('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===st.dir));
+  $('#centerNote').textContent='مركز الدوران: نقطة الأصل و'+pair([0,0]);
+  $('#rule').textContent=ruleStr(T);
+  $('#ruleNote').textContent=ruleNote(T);
+  $('#shapeBtn').textContent=st.shape==='tri'?'جرّبي شكلًا رباعيًا':'ارجعي للمثلث';
+  $('#helpers').checked=st.helpers;
+  if(st.sel>=st.pts.length)st.sel=0;
+  $('#tbody').innerHTML=st.pts.map((p,i)=>`<tr class="${i===st.sel?'sel':''}"><td class="og"><button class="rowbtn" data-row="${i}">${LET[i]}${pair(p)}</button></td><td class="im">${LET[i]}′${pair(img[i])}</td></tr>`).join('');
+  const i=st.sel,p=st.pts[i],q=img[i],L=LET[i];
+  let calc;
+  if(T.type==='translate'){
+    const op=k=>(k<0?'− ':'+ ')+dig(k);
+    calc=`${L}${pair(p)} ← ${L}′(${wrapNeg(p[0])} ${op(T.tx)}، ${wrapNeg(p[1])} ${op(T.ty)}) = ${L}′${pair(q)}`;
+  }else calc=`${L}${pair(p)} ← ${L}′${pair(q)}`;
+  $('#calc').innerHTML=`<small>التعويض في القاعدة للرأس ${L}</small>`+calc;
+  $('#insight').innerHTML=INSIGHT[st.type]();
+  $('#warn').hidden=inRange(img);
+
+  let s='';
+  if(st.anim!==null){
+    if(st.helpers&&st.type==='reflect')s+=st.axis==='x'?line([-RANGE-.4,0],[RANGE+.4,0],'style="stroke:var(--mark);stroke-width:.16;opacity:.75"'):line([0,-RANGE-.4],[0,RANGE+.4],'style="stroke:var(--mark);stroke-width:.16;opacity:.75"');
+    s+=shapeSVG(st.pts,'orig',{});
+    s+=shapeSVG(st.pts.map(p=>tfPart(p,T,st.anim)),'img',{noVerts:true});
+  }else{
+    if(st.helpers)s+=helpersSVG(st.pts,img,T,st.sel);
+    s+=shapeSVG(img,'img',{sel:st.sel});
+    s+=shapeSVG(st.pts,'orig',{sel:st.sel,drag:true});
+  }
+  $('#scene').innerHTML=s;
+}
+
+/* ---------- التحدي ---------- */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function same(a,b){return a.every((p,i)=>p[0]===b[i][0]&&p[1]===b[i][1]);}
+function randTri(){
+  for(;;){
+    const p=[0,1,2].map(()=>[ri(-5,5),ri(-5,5)]);
+    const ar=Math.abs((p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]))/2;
+    if(ar<5||ar>14)continue;
+    if(p.some(q=>q[0]===0||q[1]===0))continue;
+    let okT=true;
+    for(let i=0;i<3;i++){
+      const a=p[i],b=p[(i+1)%3],c=p[(i+2)%3];
+      const u=[b[0]-a[0],b[1]-a[1]],v=[c[0]-a[0],c[1]-a[1]];
+      const lu=Math.hypot(u[0],u[1]),lv=Math.hypot(v[0],v[1]);
+      if(lu<3){okT=false;break;}
+      const ang=Math.acos((u[0]*v[0]+u[1]*v[1])/(lu*lv))*180/Math.PI;
+      if(ang<35||ang>115){okT=false;break;}
+    }
+    if(!okT)continue;
+    return p;
+  }
+}
+function randTr(){let tx,ty;do{tx=ri(-5,5);ty=ri(-5,5);}while(!tx||!ty&&Math.random()<.5);return {type:'translate',tx,ty};}
+function typePool(t){
+  if(t==='translate')return [randTr()];
+  if(t==='reflect')return [{type:'reflect',axis:'x'},{type:'reflect',axis:'y'}];
+  if(t==='rotate')return [{type:'rotate',angle:90,dir:'ccw'},{type:'rotate',angle:180,dir:'ccw'},{type:'rotate',angle:90,dir:'cw'},{type:'rotate',angle:270,dir:'ccw'}];
+  return typePool(['translate','reflect','rotate'][ri(0,2)]);
+}
+function pool(){return [{type:'reflect',axis:'x'},{type:'reflect',axis:'y'},{type:'rotate',angle:90,dir:'ccw'},{type:'rotate',angle:180,dir:'ccw'},{type:'rotate',angle:90,dir:'cw'},randTr(),randTr()];}
+function newQuestion(){
+  for(let guard=0;guard<500;guard++){
+    const pts=randTri(),kind=Math.random()<.5?1:2;
+    const cand=typePool(st.chType),T=cand[ri(0,cand.length-1)],img=pts.map(p=>tf(p,T));
+    if(!inRange(img))continue;
+    if(kind===1){
+      const opts=[T];
+      const extra=T.type==='translate'?[{type:'translate',tx:-T.tx,ty:T.ty},{type:'translate',tx:T.tx,ty:-T.ty},{type:'translate',tx:T.ty,ty:T.tx}]:[];
+      for(const c of shuffle(pool().concat(extra))){
+        const im=pts.map(p=>tf(p,c));
+        if(!inRange(im)||same(im,pts))continue;
+        if(opts.every(o=>!same(pts.map(p=>tf(p,o)),im)))opts.push(c);
+        if(opts.length===4)break;
+      }
+      if(opts.length<4)continue;
+      st.ch={kind,pts,T,img,options:shuffle(opts),answered:false,picked:-1};
+    }else st.ch={kind,pts,T,img,answers:pts.map(()=>['','']),answered:false,marks:null};
+    st.ch.chType=st.chType;
+    break;
+  }
+  if(!st.ch||st.ch.chType!==st.chType){
+    const pts=[[1,2],[4,1],[2,4]],T=typePool(st.chType==='mix'?'reflect':st.chType)[0];
+    st.ch={kind:2,pts,T,img:pts.map(p=>tf(p,T)),answers:pts.map(()=>['','']),answered:false,marks:null,chType:st.chType};
+  }
+  render();
+}
+function renderChallenge(){
+  const c=st.ch;
+  $$('[data-chtype]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chtype===st.chType));
+  $('#score').textContent='نتيجتك: '+dig(st.score.right)+' من '+dig(st.score.total);
+  const coords=c.pts.map((p,i)=>LET[i]+pair(p)).join('، ');
+  const fb=$('#feedback');
+  if(c.kind===1){
+    $('#qkind').textContent='أي تحويل هذا؟';
+    $('#qtext').textContent='المثلث الأخضر رؤوسه '+coords+'، وصورته باللون الوردي. اختاري التحويل الصحيح.';
+    $('#qbody').innerHTML='<div class="opts">'+c.options.map((o,i)=>{
+      let cls='';
+      if(c.answered){if(o===c.T)cls='right';else if(i===c.picked)cls='wrong';}
+      return `<button data-opt="${i}" class="${cls}" ${c.answered?'disabled':''}>${descr(o)}</button>`;
+    }).join('')+'</div>';
+  }else{
+    $('#qkind').textContent='أوجدي إحداثيات الصورة';
+    $('#qtext').textContent='المثلث رؤوسه '+coords+'. أوجدي إحداثيات رؤوس صورته بعد '+descr(c.T)+'.';
+    const opts=v=>{let s=`<option value="">؟</option>`;for(let k=RANGE;k>=-RANGE;k--)s+=`<option value="${k}" ${String(v)===String(k)?'selected':''}>${num(k)}</option>`;return s;};
+    $('#qbody').innerHTML='<div class="ans">'+c.pts.map((p,i)=>{
+      const m=c.marks?(c.marks[i]?'right':'wrong'):'';
+      const extra=c.marks&&!c.marks[i]?`<em>الصحيح: ${LET[i]}′${pair(c.img[i])}</em>`:'';
+      return `<div class="ans-row ${m}"><b>${LET[i]}′</b>(<select data-a="${i}" data-k="0" aria-label="الإحداثي السيني للنقطة ${LET[i]}′" ${c.answered?'disabled':''}>${opts(c.answers[i][0])}</select>،<select data-a="${i}" data-k="1" aria-label="الإحداثي الصادي للنقطة ${LET[i]}′" ${c.answered?'disabled':''}>${opts(c.answers[i][1])}</select>)${extra}</div>`;
+    }).join('')+'</div>'+(c.answered?'':'<button class="btn primary" id="checkBtn">تحقّقي من إجابتك</button>');
+  }
+  if(!c.answered)fb.innerHTML='';
+  $('#warn').hidden=true;
+  let s='';
+  if(c.answered)s+=helpersSVG(c.pts,c.img,c.T,0);
+  if(c.kind===1||c.answered)s+=shapeSVG(c.img,'img',{});
+  s+=shapeSVG(c.pts,'orig',{});
+  $('#scene').innerHTML=s;
+}
+function finish(ok,msg){
+  const c=st.ch;c.answered=true;st.score.total++;if(ok)st.score.right++;
+  render();
+  $('#feedback').innerHTML=(ok?'<span class="good">إجابة صحيحة، أحسنتِ!</span> ':'<span class="no">'+msg+'</span> ')+
+    '<br>'+descr(c.T)+'<br>القاعدة: '+ruleStr(c.T)+'<br><button class="btn primary" id="nextQ" style="margin-top:10px">السؤال التالي</button>';
+}
+
+/* ---------- عام ---------- */
+function render(){
+  $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===st.mode));
+  $$('[data-digits]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.digits===st.digits));
+  $('#explore').hidden=st.mode!=='explore';
+  $('#challenge').hidden=st.mode!=='challenge';
+  $('#lgO').textContent=st.mode==='explore'?'الشكل الأصلي (اسحبي رؤوسه)':'الشكل الأصلي';
+  drawGrid();
+  if(st.mode==='explore')renderExplore();else renderChallenge();
+}
+function stopAnim(){st.animId++;st.anim=null;}
+function play(){
+  stopAnim();
+  const id=++st.animId,t0=performance.now(),D=reduced?700:1500;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  st.anim=0;
+  (function step(now){
+    if(id!==st.animId||st.mode!=='explore')return;
+    const t=Math.min(1,(now-t0)/D);
+    st.anim=ease(t);renderExplore();
+    if(t<1)requestAnimationFrame(step);else{st.anim=null;renderExplore();}
+  })(t0);
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.mode){stopAnim();st.mode=d.mode;if(st.mode==='challenge'){st.chType=st.type;if(!st.ch||st.ch.chType!==st.chType)return newQuestion();}return render();}
+  if(d.digits){st.digits=d.digits;return render();}
+  if(d.chtype){st.chType=d.chtype;return newQuestion();}
+  if(st.anim!==null&&b.id!=='play')stopAnim();
+  if(d.type){st.type=d.type;return render();}
+  if(d.step){st[d.step]=Math.max(-RANGE,Math.min(RANGE,st[d.step]+ +d.d));return render();}
+  if(d.axis){st.axis=d.axis;return render();}
+  if(d.angle){st.angle=+d.angle;return render();}
+  if(d.dir){st.dir=d.dir;return render();}
+  if(d.row){st.sel=+d.row;return render();}
+  if(d.opt!==undefined&&st.ch&&!st.ch.answered){
+    const i=+d.opt;st.ch.picked=i;const ok=st.ch.options[i]===st.ch.T;
+    return finish(ok,'ليست هذه الإجابة. التحويل الصحيح:');
+  }
+  if(b.id==='play')return play();
+  if(b.id==='shapeBtn'){st.shape=st.shape==='tri'?'quad':'tri';st.pts=SHAPES[st.shape].map(p=>p.slice());st.sel=0;return render();}
+  if(b.id==='resetBtn'){st.pts=SHAPES[st.shape].map(p=>p.slice());return render();}
+  if(b.id==='newQ'||b.id==='nextQ')return newQuestion();
+  if(b.id==='checkBtn'){
+    const c=st.ch;
+    if(c.answers.some(a=>a[0]===''||a[1]==='')){$('#feedback').innerHTML='<span class="no">اختاري كل الإحداثيات أولًا.</span>';return;}
+    c.marks=c.img.map((q,i)=>+c.answers[i][0]===q[0]&&+c.answers[i][1]===q[1]);
+    const n=c.marks.filter(Boolean).length;
+    return finish(n===c.marks.length,'صحّحتِ '+dig(n)+' من '+dig(c.marks.length)+'. انظري للصورة الصحيحة على المستوى.');
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='helpers'){st.helpers=e.target.checked;return render();}
+  const a=e.target.dataset.a;
+  if(a!==undefined&&st.ch)st.ch.answers[+a][+e.target.dataset.k]=e.target.value;
+});
+
+function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+svg.addEventListener('pointerdown',e=>{
+  if(st.mode!=='explore')return;
+  const pt=toSvg(e),mx=pt.x,my=-pt.y;
+  let best=-1,bd=1.3;
+  st.pts.forEach((p,i)=>{const d=Math.hypot(p[0]-mx,p[1]-my);if(d<bd){bd=d;best=i;}});
+  if(best<0)return;
+  if(st.anim!==null)stopAnim();
+  st.drag=best;st.sel=best;
+  try{svg.setPointerCapture(e.pointerId);}catch(_){}
+  e.preventDefault();renderExplore();
+});
+svg.addEventListener('pointermove',e=>{
+  if(st.drag<0)return;
+  const pt=toSvg(e);
+  const x=Math.max(-RANGE,Math.min(RANGE,Math.round(pt.x))),y=Math.max(-RANGE,Math.min(RANGE,Math.round(-pt.y)));
+  if(st.pts.some((p,i)=>i!==st.drag&&p[0]===x&&p[1]===y))return;
+  const p=st.pts[st.drag];
+  if(p[0]!==x||p[1]!==y){p[0]=x;p[1]=y;renderExplore();}
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>svg.addEventListener(n,()=>{st.drag=-1;}));
+
+render();
+})();
+</script>
+<script>
+(()=>{const d=s=>decodeURIComponent(escape(atob(s))),N=d('2KMvINmE2LfZgdmK2Kkg2KfZhNi32YTYrdmK'),S=d('2YXYqtmI2LPYt9ipINin2YTYs9mK2YQg2KfZhNi12LrZitix'),C=d('wqkg2KzZhdmK2Lkg2KfZhNit2YLZiNmCINmF2K3ZgdmI2LjYqSDigJQg2KMvINmE2LfZgdmK2Kkg2KfZhNi32YTYrdmK');
+const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const g=`<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='170' y='100' transform='rotate(-22 170 100)' text-anchor='middle' font-family='Readex Pro,Tahoma,sans-serif' font-size='15' font-weight='600' fill='#221C46' fill-opacity='.075'>${e(N)} — ${e(S)}</text></svg>`;
+const w=document.createElement('div');w.id='mj-wm';w.setAttribute('aria-hidden','true');
+w.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:90;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(g)))+'")';
+const r=document.createElement('div');r.id='mj-cr';r.textContent=C;
+r.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:70;pointer-events:none;text-align:center;font:600 11px/1.5 "Readex Pro",Tahoma,sans-serif;color:#625D80;background:rgba(246,244,255,.94);border-top:1px solid #E1DCF5;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px))';
+const st=document.createElement('style');st.textContent='body{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))!important}@media print{#mj-wm,#mj-cr{display:none!important}body{padding-bottom:0!important}}';
+const k=()=>{try{if(typeof APP==='object'&&APP){if(APP.teacher!==N)APP.teacher=N;if(APP.school!==S)APP.school=S}}catch(x){}
+ if(!document.head.contains(st))document.head.appendChild(st);
+ if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);
+ if(r.textContent!==C)r.textContent=C;if(w.style.display==='none'||r.style.display==='none'){w.style.display='';r.style.display=''}};
+k();new MutationObserver(k).observe(document.body,{childList:true});setInterval(k,2500);})();
+</script>
+</body>
+</html>
