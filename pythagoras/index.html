@@ -16,6 +16,10 @@
 --bg:#f6faff;--grid:#e2edf8;--ink:#243447;--mute:#5d7088;
 --card:#ffffff;--line:#d6e4f2;
 --a:#22b3a3;--b:#f2739a;--c:#6f86f7;--ok:#1f9e63;--bad:#e04848}
+.fast{background:#fff1e0;border:2px dashed #f08a24;border-radius:14px;padding:12px 16px;margin:14px 0}
+.ft{display:block;color:#c25e00;font-size:19px;margin-bottom:6px}
+.fr{margin:6px 0;font-weight:700}.fk{color:#c25e00}
+.st{display:inline-block;background:#f08a24;color:#fff;border-radius:8px;padding:1px 10px;margin:2px 0}
 .lesson h2{font:700 24px/1.3 "Reem Kufi",Tajawal,sans-serif;margin:22px 0 8px}.lesson h2:first-child{margin-top:0}
 .lesson p{margin:6px 0;max-width:70ch}
 .box{border-inline-start:5px solid var(--c);background:#eef1ff;padding:12px 16px;border-radius:10px;margin:10px 0;font-weight:700}
@@ -93,6 +97,9 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <h2>ثانيًا: نظرية فيثاغورس</h2>
 <div class="box">في المثلث القائم: مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.<br><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></div>
 <p>معناها بالمساحات: لو رسمنا مربعًا على كل ضلع، تكون مساحة المربع المرسوم على الوتر مساوية لمجموع مساحتي المربعين الآخرين. جرّبيها بنفسك في قسم «2. جرّبي بنفسك».</p>
+<div class="fast"><b class="ft">الطريقة السريعة</b>
+<div class="fr"><span class="fk">إذا كان المجهول هو الوتر:</span> <span class="st">نربّع</span> ← <span class="st">نجمع</span> ← <span class="st">نأخذ الجذر التربيعي</span></div>
+<div class="fr"><span class="fk">إذا كان المجهول أحد الساقين:</span> <span class="st">نربّع</span> ← <span class="st">نطرح</span> ← <span class="st">نأخذ الجذر التربيعي</span></div></div>
 <div class="ex"><b>مثال 1:</b> مثلث قائم ضلعاه القائمان 6 و 8. أوجد طول الوتر.<br>
 <span class="ltr">جـ<sup>٢</sup> = 6<sup>٢</sup> + 8<sup>٢</sup> = 36 + 64 = 100 ⇐ جـ = <span class="rt"><span class="rad">100</span></span> = 10</span></div>
 <div class="ex"><b>مثال 2:</b> مثلث قائم طول وتره 13 وأحد ضلعيه القائمين 5. أوجد الضلع الآخر.<br>
@@ -132,6 +139,10 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 
 <section class="panel" id="p2">
 <div class="card">
+<div class="fast"><b class="ft">الطريقة السريعة</b>
+<div class="fr"><span class="fk">إذا كان المجهول هو الوتر:</span> <span class="st">نربّع</span> ← <span class="st">نجمع</span> ← <span class="st">نأخذ الجذر التربيعي</span></div>
+<div class="fr"><span class="fk">إذا كان المجهول أحد الساقين:</span> <span class="st">نربّع</span> ← <span class="st">نطرح</span> ← <span class="st">نأخذ الجذر التربيعي</span></div></div>
+
 <div class="row">
 <div><label for="mk">ماذا تريدين أن تحسبي؟</label><select id="mk"><option value="c">الوتر جـ</option><option value="leg">ضلع قائم مجهول</option></select></div>
 <div><label for="m1" id="l1">الضلع القائم أ</label><input type="text" id="m1" value="٦" min="0" step="any" inputmode="decimal"></div>
