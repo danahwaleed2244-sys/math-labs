@@ -42,6 +42,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ctl{margin-bottom:14px}.ctl label{display:flex;justify-content:space-between;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 .va{color:var(--a)}.vb{color:var(--b)}.vc{color:var(--c)}
+.rt{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:bottom;margin:0 2px}
+.rs{display:inline-flex;align-items:flex-end;transform:scaleX(-1);font-size:1.2em;line-height:1;margin-left:-1px}
+.rad{border-top:2px solid currentColor;padding:3px 4px 0;line-height:1.25;margin-top:.12em}
 sup{font-size:.62em;line-height:0;vertical-align:.75em}
 .eq{font:800 clamp(19px,2.6vw,24px)/1.5 Tajawal,sans-serif;text-align:center;padding:12px;border-radius:12px;background:#f1f6fd;margin:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -89,7 +92,7 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <div class="box">في المثلث القائم: مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.<br><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></div>
 <p>معناها بالمساحات: لو رسمنا مربعًا على كل ضلع، تكون مساحة المربع المرسوم على الوتر مساوية لمجموع مساحتي المربعين الآخرين. جرّبيها بنفسك في قسم «2. جرّبي بنفسك».</p>
 <div class="ex"><b>مثال 1:</b> مثلث قائم ضلعاه القائمان 6 و 8. أوجد طول الوتر.<br>
-<span class="ltr">جـ<sup>٢</sup> = 6<sup>٢</sup> + 8<sup>٢</sup> = 36 + 64 = 100 ⇐ جـ = √100 = 10</span></div>
+<span class="ltr">جـ<sup>٢</sup> = 6<sup>٢</sup> + 8<sup>٢</sup> = 36 + 64 = 100 ⇐ جـ = <span class="rt"><span class="rs">√</span><span class="rad">100</span></span> = 10</span></div>
 <div class="ex"><b>مثال 2:</b> مثلث قائم طول وتره 13 وأحد ضلعيه القائمين 5. أوجد الضلع الآخر.<br>
 <span class="ltr">ب<sup>٢</sup> = جـ<sup>٢</sup> − أ<sup>٢</sup> = 169 − 25 = 144 ⇐ ب = 12</span></div>
 
@@ -215,7 +218,7 @@ g+=txt([(B[0]+A[0]+n[0])/2,(B[1]+A[1]+n[1])/2],f(c*c),cc,fs+4);
 g+=txt([a/2,-.03*(a+b)-fs/k*.1],'',ink,fs);
 sv.innerHTML=g;
 const a2=a*a,b2=b*b,c2=a2+b2;
-$('eq').innerHTML=`<span class="va">${a}<sup>٢</sup></span> + <span class="vb">${b}<sup>٢</sup></span> = <span class="va">${a2}</span> + <span class="vb">${b2}</span> = <span class="vc">${c2}</span><br><span class="vc">جـ = √${c2} ${Number.isInteger(c)?'= '+c:'≈ '+f(c)}</span>`;
+$('eq').innerHTML=`<span class="va">${a}<sup>٢</sup></span> + <span class="vb">${b}<sup>٢</sup></span> = <span class="va">${a2}</span> + <span class="vb">${b2}</span> = <span class="vc">${c2}</span><br><span class="vc">جـ = <span class="rt"><span class="rs">√</span><span class="rad">${c2}</span></span> ${Number.isInteger(c)?'= '+c:'≈ '+f(c)}</span>`;
 $('obs').innerHTML=Number.isInteger(c)
 ?`<span class="good">ممتاز!</span> الأضلاع <span class="ltr">(${a}، ${b}، ${c})</span> ثلاثية فيثاغورس: كلها أعداد صحيحة. عُدّي مربعات الوحدة في المربع البنفسجي: ${c2} مربعًا.`
 :`الوتر هنا ليس عددًا صحيحًا <span class="ltr">(≈ ${f(c)})</span>، لكن العلاقة تبقى صحيحة: ${a2} + ${b2} = ${c2}.`;
@@ -232,10 +235,10 @@ if(L){$('m1').value='١٣';$('m2').value='٥'}else{$('m1').value='٦';$('m2').va
 $('mgo').onclick=()=>{const x=W2($('m1').value),y=W2($('m2').value),o=$('mout');
 if(!(x>0&&y>0)){o.innerHTML='<span class="no">أدخلي طولين موجبين.</span>';return}
 if(mk.value==='c'){const s=x*x+y*y,r=Math.sqrt(s);
-o.innerHTML=`<ol><li><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></li><li><span class="ltr">جـ<sup>٢</sup> = ${f(x)}<sup>٢</sup> + ${f(y)}<sup>٢</sup> = ${f(x*x)} + ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">جـ = √${f(s)} ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الوتر ≈ <span class="ltr">${f(r)}</span></p>`}
+o.innerHTML=`<ol><li><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></li><li><span class="ltr">جـ<sup>٢</sup> = ${f(x)}<sup>٢</sup> + ${f(y)}<sup>٢</sup> = ${f(x*x)} + ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">جـ = <span class="rt"><span class="rs">√</span><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الوتر ≈ <span class="ltr">${f(r)}</span></p>`}
 else{if(y>=x){o.innerHTML='<span class="no">الوتر يجب أن يكون أطول ضلع في المثلث القائم. تأكدي أن الوتر أكبر من الضلع المعلوم.</span>';return}
 const s=x*x-y*y,r=Math.sqrt(s);
-o.innerHTML=`<ol><li><span class="ltr">أ<sup>٢</sup> = جـ<sup>٢</sup> − ب<sup>٢</sup></span></li><li><span class="ltr">أ<sup>٢</sup> = ${f(x)}<sup>٢</sup> − ${f(y)}<sup>٢</sup> = ${f(x*x)} − ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">أ = √${f(s)} ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الضلع المجهول ≈ <span class="ltr">${f(r)}</span></p>`}};
+o.innerHTML=`<ol><li><span class="ltr">أ<sup>٢</sup> = جـ<sup>٢</sup> − ب<sup>٢</sup></span></li><li><span class="ltr">أ<sup>٢</sup> = ${f(x)}<sup>٢</sup> − ${f(y)}<sup>٢</sup> = ${f(x*x)} − ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">أ = <span class="rt"><span class="rs">√</span><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الضلع المجهول ≈ <span class="ltr">${f(r)}</span></p>`}};
 
 /* converse */
 $('sgo').onclick=()=>{const v=[W2($('s1').value),W2($('s2').value),W2($('s3').value)].sort((p,q)=>p-q),o=$('sout');
@@ -271,7 +274,7 @@ const qro=new ResizeObserver(drawQ);qro.observe($('qsv'));
 $('qgo').onclick=()=>{const v=W2($('qa').value),o=$('qout');if(isNaN(v)){o.innerHTML='<span class="no">اكتبي إجابتك أولًا.</span>';return}
 tr++;const ok=Math.abs(v-cur.ans)<=.05;
 if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
-const how=cur.ask==='c'?`<span class="ltr">√(${cur.a}<sup>٢</sup> + ${cur.b}<sup>٢</sup>) = √${cur.a*cur.a+cur.b*cur.b} ≈ ${f(cur.ans)}</span>`:`<span class="ltr">√(${f(cur.c)}<sup>٢</sup> − ${cur.a}<sup>٢</sup>) = √${f(cur.c*cur.c-cur.a*cur.a)} = ${f(cur.ans)}</span>`;
+const how=cur.ask==='c'?`<span class="ltr"><span class="rt"><span class="rs">√</span><span class="rad">${cur.a}<sup>٢</sup> + ${cur.b}<sup>٢</sup></span></span> = <span class="rt"><span class="rs">√</span><span class="rad">${cur.a*cur.a+cur.b*cur.b}</span></span> ≈ ${f(cur.ans)}</span>`:`<span class="ltr"><span class="rt"><span class="rs">√</span><span class="rad">${f(cur.c)}<sup>٢</sup> − ${cur.a}<sup>٢</sup></span></span> = <span class="rt"><span class="rs">√</span><span class="rad">${f(cur.c*cur.c-cur.a*cur.a)}</span></span> = ${f(cur.ans)}</span>`;
 o.innerHTML=(ok?'<span class="good">إجابة صحيحة!</span>':`<span class="no">ليست صحيحة.</span> الإجابة: <span class="ltr">${f(cur.ans)}</span>`)+`<br>${how}`;
 $('sc').textContent=sc;$('tr').textContent=tr;$('st').textContent=best};
 const conv=yes=>{tr++;const ok=yes===cur.ans;if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
