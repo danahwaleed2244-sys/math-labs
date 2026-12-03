@@ -42,9 +42,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ctl{margin-bottom:14px}.ctl label{display:flex;justify-content:space-between;font-weight:700}
 input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
 .va{color:var(--a)}.vb{color:var(--b)}.vc{color:var(--c)}
-.rt{display:inline-flex;align-items:stretch;white-space:nowrap;vertical-align:bottom;margin:0 2px}
-.rs{display:inline-flex;align-items:flex-end;transform:scaleX(-1);font-size:1.2em;line-height:1;margin-left:-1px}
-.rad{border-top:2px solid currentColor;padding:3px 4px 0;line-height:1.25;margin-top:.12em}
+.rt{display:inline-block;white-space:nowrap;padding-right:13px;margin:0 3px;vertical-align:bottom;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24' preserveAspectRatio='none'%3E%3Cpath d='M1 1 L6 23 L10 14 L13.5 16' fill='none' stroke='%23243447' stroke-width='1.8' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") right bottom/14px 100% no-repeat}
+.rad{display:inline-block;border-top:2px solid #243447;padding:3px 3px 0;line-height:1.3}
+.ng,.pr{unicode-bidi:isolate;direction:ltr;display:inline-block}
+#dsv{touch-action:none;cursor:pointer}
 sup{font-size:.62em;line-height:0;vertical-align:.75em}
 .eq{font:800 clamp(19px,2.6vw,24px)/1.5 Tajawal,sans-serif;text-align:center;padding:12px;border-radius:12px;background:#f1f6fd;margin:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -80,7 +81,8 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <button role="tab" aria-selected="false" data-t="p1">2. جرّبي بنفسك</button>
 <button role="tab" aria-selected="false" data-t="p2">3. أوجد الضلع المجهول</button>
 <button role="tab" aria-selected="false" data-t="p3">4. عكس النظرية: هل المثلث قائم؟</button>
-<button role="tab" aria-selected="false" data-t="p4">5. تدريب ونقاط</button>
+<button role="tab" aria-selected="false" data-t="p5">5. المسافة بين نقطتين</button>
+<button role="tab" aria-selected="false" data-t="p4">6. تدريب ونقاط</button>
 </div>
 
 <section class="panel on lesson" id="p0">
@@ -92,7 +94,7 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <div class="box">في المثلث القائم: مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.<br><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></div>
 <p>معناها بالمساحات: لو رسمنا مربعًا على كل ضلع، تكون مساحة المربع المرسوم على الوتر مساوية لمجموع مساحتي المربعين الآخرين. جرّبيها بنفسك في قسم «2. جرّبي بنفسك».</p>
 <div class="ex"><b>مثال 1:</b> مثلث قائم ضلعاه القائمان 6 و 8. أوجد طول الوتر.<br>
-<span class="ltr">جـ<sup>٢</sup> = 6<sup>٢</sup> + 8<sup>٢</sup> = 36 + 64 = 100 ⇐ جـ = <span class="rt"><span class="rs">√</span><span class="rad">100</span></span> = 10</span></div>
+<span class="ltr">جـ<sup>٢</sup> = 6<sup>٢</sup> + 8<sup>٢</sup> = 36 + 64 = 100 ⇐ جـ = <span class="rt"><span class="rad">100</span></span> = 10</span></div>
 <div class="ex"><b>مثال 2:</b> مثلث قائم طول وتره 13 وأحد ضلعيه القائمين 5. أوجد الضلع الآخر.<br>
 <span class="ltr">ب<sup>٢</sup> = جـ<sup>٢</sup> − أ<sup>٢</sup> = 169 − 25 = 144 ⇐ ب = 12</span></div>
 
@@ -153,6 +155,35 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 </div>
 </section>
 
+<section class="panel lesson" id="p5">
+<div class="card">
+<h2>المسافة بين نقطتين في المستوى الإحداثي</h2>
+<p>يمكنك استعمال نظرية فيثاغورس لإيجاد المسافة بين نقطتين في المستوى الإحداثي.</p>
+<div class="box t2">لإيجاد المسافة بين نقطتين: مثّلي النقطتين في المستوى الإحداثي، ثم ارسمي مثلثًا قائم الزاوية تكون المسافة بين النقطتين وترًا له، ثم استعملي نظرية فيثاغورس لإيجاد المسافة.</div>
+<div class="ex"><b>مثال:</b> مثّلي الزوجين المرتبين <span class="pr">(3&lrm;،&lrm; 0)</span>، <span class="pr">(7&lrm;،&lrm; <span class="ng">-5</span>)</span> في المستوى الإحداثي، ثم أوجدي المسافة جـ بينهما.<br>
+جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup> &nbsp;<span class="note">(نظرية فيثاغورس)</span><br>
+جـ<sup>٢</sup> = 4<sup>٢</sup> + 5<sup>٢</sup> &nbsp;<span class="note">(أ = 4، ب = 5)</span><br>
+جـ<sup>٢</sup> = 41 &nbsp;<span class="note">(4<sup>٢</sup> + 5<sup>٢</sup> = 16 + 25 = 41)</span><br>
+جـ = <span class="rt"><span class="rad">41</span></span> ≈ 6.4 &nbsp;<span class="note">(استعملي الآلة الحاسبة)</span><br>
+فتكون المسافة بين النقطتين 6.4 وحدات تقريبًا.</div>
+</div>
+<div class="lab" style="margin-top:18px">
+<div class="fig" id="dfig"><svg id="dsv"></svg></div>
+<div class="card">
+<p class="note" style="margin-top:0">اسحبي أي نقطة على الشبكة لتحريكها، أو اكتبي إحداثياتها:</p>
+<div class="row">
+<div><label for="dx1">س<sub>1</sub></label><input type="text" inputmode="decimal" id="dx1"></div>
+<div><label for="dy1">ص<sub>1</sub></label><input type="text" inputmode="decimal" id="dy1"></div>
+<div><label for="dx2">س<sub>2</sub></label><input type="text" inputmode="decimal" id="dx2"></div>
+<div><label for="dy2">ص<sub>2</sub></label><input type="text" inputmode="decimal" id="dy2"></div>
+</div>
+<div class="out" id="dout"></div>
+<p class="note"><b>تحقق من فهمك:</b> مثّلي كل زوج مرتب، ثم أوجدي المسافة بين النقطتين إلى أقرب جزء من عشرة:</p>
+<div class="chips" id="dpre"></div>
+</div>
+</div>
+</section>
+
 <section class="panel" id="p4">
 <div class="card">
 <div class="score"><span>الصحيحة: <b id="sc">0</b></span><span>المحاولات: <b id="tr">0</b></span><span>أفضل سلسلة: <b id="st">0</b></span></div>
@@ -170,7 +201,7 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <script>
 {
 const AR='٠١٢٣٤٥٦٧٨٩';
-const toA=s=>s.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AR[d]);
+const toA=s=>s.replace(/(\d)\.(\d)/g,'$1,$2').replace(/\d/g,d=>AR[d]);
 const W2=s=>{s=String(s).trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');return s===''?NaN:Number(s)};
 const arAll=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const pt=t.parentNode&&t.parentNode.nodeName;if(pt==='SCRIPT'||pt==='STYLE')continue;const v=toA(t.data);if(v!==t.data)t.data=v}};
 new MutationObserver(()=>arAll(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
@@ -183,7 +214,7 @@ const NS='http://www.w3.org/2000/svg';
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
 document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
-if(b.dataset.t==='p1')draw();if(b.dataset.t==='p4')drawQ();});
+if(b.dataset.t==='p1')draw();if(b.dataset.t==='p4')drawQ();if(b.dataset.t==='p5')dDraw();});
 
 /* lab drawing */
 const sv=$('sv'),ra=$('ra'),rb=$('rb'),cells=$('cells');
@@ -218,7 +249,7 @@ g+=txt([(B[0]+A[0]+n[0])/2,(B[1]+A[1]+n[1])/2],f(c*c),cc,fs+4);
 g+=txt([a/2,-.03*(a+b)-fs/k*.1],'',ink,fs);
 sv.innerHTML=g;
 const a2=a*a,b2=b*b,c2=a2+b2;
-$('eq').innerHTML=`<span class="va">${a}<sup>٢</sup></span> + <span class="vb">${b}<sup>٢</sup></span> = <span class="va">${a2}</span> + <span class="vb">${b2}</span> = <span class="vc">${c2}</span><br><span class="vc">جـ = <span class="rt"><span class="rs">√</span><span class="rad">${c2}</span></span> ${Number.isInteger(c)?'= '+c:'≈ '+f(c)}</span>`;
+$('eq').innerHTML=`<span class="va">${a}<sup>٢</sup></span> + <span class="vb">${b}<sup>٢</sup></span> = <span class="va">${a2}</span> + <span class="vb">${b2}</span> = <span class="vc">${c2}</span><br><span class="vc">جـ = <span class="rt"><span class="rad">${c2}</span></span> ${Number.isInteger(c)?'= '+c:'≈ '+f(c)}</span>`;
 $('obs').innerHTML=Number.isInteger(c)
 ?`<span class="good">ممتاز!</span> الأضلاع <span class="ltr">(${a}، ${b}، ${c})</span> ثلاثية فيثاغورس: كلها أعداد صحيحة. عُدّي مربعات الوحدة في المربع البنفسجي: ${c2} مربعًا.`
 :`الوتر هنا ليس عددًا صحيحًا <span class="ltr">(≈ ${f(c)})</span>، لكن العلاقة تبقى صحيحة: ${a2} + ${b2} = ${c2}.`;
@@ -235,10 +266,10 @@ if(L){$('m1').value='١٣';$('m2').value='٥'}else{$('m1').value='٦';$('m2').va
 $('mgo').onclick=()=>{const x=W2($('m1').value),y=W2($('m2').value),o=$('mout');
 if(!(x>0&&y>0)){o.innerHTML='<span class="no">أدخلي طولين موجبين.</span>';return}
 if(mk.value==='c'){const s=x*x+y*y,r=Math.sqrt(s);
-o.innerHTML=`<ol><li><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></li><li><span class="ltr">جـ<sup>٢</sup> = ${f(x)}<sup>٢</sup> + ${f(y)}<sup>٢</sup> = ${f(x*x)} + ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">جـ = <span class="rt"><span class="rs">√</span><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الوتر ≈ <span class="ltr">${f(r)}</span></p>`}
+o.innerHTML=`<ol><li><span class="ltr">جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup></span></li><li><span class="ltr">جـ<sup>٢</sup> = ${f(x)}<sup>٢</sup> + ${f(y)}<sup>٢</sup> = ${f(x*x)} + ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">جـ = <span class="rt"><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الوتر ≈ <span class="ltr">${f(r)}</span></p>`}
 else{if(y>=x){o.innerHTML='<span class="no">الوتر يجب أن يكون أطول ضلع في المثلث القائم. تأكدي أن الوتر أكبر من الضلع المعلوم.</span>';return}
 const s=x*x-y*y,r=Math.sqrt(s);
-o.innerHTML=`<ol><li><span class="ltr">أ<sup>٢</sup> = جـ<sup>٢</sup> − ب<sup>٢</sup></span></li><li><span class="ltr">أ<sup>٢</sup> = ${f(x)}<sup>٢</sup> − ${f(y)}<sup>٢</sup> = ${f(x*x)} − ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">أ = <span class="rt"><span class="rs">√</span><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الضلع المجهول ≈ <span class="ltr">${f(r)}</span></p>`}};
+o.innerHTML=`<ol><li><span class="ltr">أ<sup>٢</sup> = جـ<sup>٢</sup> − ب<sup>٢</sup></span></li><li><span class="ltr">أ<sup>٢</sup> = ${f(x)}<sup>٢</sup> − ${f(y)}<sup>٢</sup> = ${f(x*x)} − ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">أ = <span class="rt"><span class="rad">${f(s)}</span></span> ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الضلع المجهول ≈ <span class="ltr">${f(r)}</span></p>`}};
 
 /* converse */
 $('sgo').onclick=()=>{const v=[W2($('s1').value),W2($('s2').value),W2($('s3').value)].sort((p,q)=>p-q),o=$('sout');
@@ -253,9 +284,13 @@ o.innerHTML=`<ol><li>أكبر ضلع هو <span class="ltr">${f(r)}</span>، ف�
 const T=[[3,4],[5,12],[6,8],[8,15],[7,24],[9,12],[20,21],[2,3],[1,2],[4,7],[5,5],[10,24]];
 let cur,sc=0,tr=0,run=0,best=0;
 const RT=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20]],NR=[[4,5,7],[5,7,9],[6,8,11],[2,3,4],[7,8,10],[5,12,14],[6,9,12]];
+const ri=(m,n)=>m+Math.floor(Math.random()*(n-m+1));
 const pick=x=>x[Math.floor(Math.random()*x.length)];
 function setMode(conv){$('qnum').style.display=conv?'none':'';$('qgo').style.display=conv?'none':'';$('qyn').style.display=conv?'flex':'none';$('qsv').parentNode.style.display=conv?'none':''}
-function newQ(){const[a,b]=pick(T),c=Math.hypot(a,b),r=Math.random(),t=r<.35?'c':r<.65?'leg':'conv';
+function newQ(){const[a,b]=pick(T),c=Math.hypot(a,b),r=Math.random(),t=r<.27?'c':r<.5?'leg':r<.75?'conv':'dist';
+if(t==='dist'){let p1,p2;do{p1=[ri(-6,6),ri(-6,6)];p2=[ri(-6,6),ri(-6,6)]}while(p1[0]===p2[0]||p1[1]===p2[1]);
+const A=Math.abs(p2[0]-p1[0]),B=Math.abs(p2[1]-p1[1]),S=A*A+B*B;cur={ask:'dist',A,B,S,ans:t1(Math.sqrt(S))};
+$('qt').innerHTML=`أوجدي المسافة بين النقطتين ${PR(...p1)} و ${PR(...p2)} إلى أقرب جزء من عشرة.`;setMode(false);$('qsv').parentNode.style.display='none';$('qa').value='';$('qout').innerHTML='';return}
 if(t==='conv'){const right=Math.random()<.5,s=[...pick(right?RT:NR)].sort(()=>Math.random()-.5);
 cur={ask:'conv',ans:right,s,text:`هل المثلث الذي أطوال أضلاعه ${s.join('، ')} قائم الزاوية؟`};
 $('qt').textContent=cur.text;$('qout').innerHTML='';setMode(true);return}
@@ -263,7 +298,7 @@ setMode(false);
 cur=t==='c'?{a,b,c,ask:'c',ans:c,text:`مثلث قائم ضلعاه القائمان ${a} و ${b}. ما طول الوتر؟`}
 :{a,b,c,ask:'b',ans:b,text:`مثلث قائم طول وتره ${f(c)} وأحد ضلعيه القائمين ${a}. ما طول الضلع الآخر؟`};
 $('qt').textContent=cur.text;$('qa').value='';$('qout').innerHTML='';drawQ()}
-function drawQ(){const s=$('qsv'),W=s.clientWidth,H=s.clientHeight;if(!W||!cur||cur.ask==='conv')return;
+function drawQ(){const s=$('qsv'),W=s.clientWidth,H=s.clientHeight;if(!W||!cur||cur.ask==='conv'||cur.ask==='dist')return;
 const{a,b,c,ask}=cur,k=Math.min((W-120)/a,(H-50)/b),x0=(W+k*a)/2,y0=H-22;
 const X=x0-k*a,Y=y0-k*b,ink=css('--ink');
 const lab=(x,y,t,col)=>`<text x="${x}" y="${y}" fill="${col}" font-size="17" font-weight="800" text-anchor="middle" font-family="Tajawal,sans-serif">${t}</text>`;
@@ -274,7 +309,7 @@ const qro=new ResizeObserver(drawQ);qro.observe($('qsv'));
 $('qgo').onclick=()=>{const v=W2($('qa').value),o=$('qout');if(isNaN(v)){o.innerHTML='<span class="no">اكتبي إجابتك أولًا.</span>';return}
 tr++;const ok=Math.abs(v-cur.ans)<=.05;
 if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
-const how=cur.ask==='c'?`<span class="ltr"><span class="rt"><span class="rs">√</span><span class="rad">${cur.a}<sup>٢</sup> + ${cur.b}<sup>٢</sup></span></span> = <span class="rt"><span class="rs">√</span><span class="rad">${cur.a*cur.a+cur.b*cur.b}</span></span> ≈ ${f(cur.ans)}</span>`:`<span class="ltr"><span class="rt"><span class="rs">√</span><span class="rad">${f(cur.c)}<sup>٢</sup> − ${cur.a}<sup>٢</sup></span></span> = <span class="rt"><span class="rs">√</span><span class="rad">${f(cur.c*cur.c-cur.a*cur.a)}</span></span> = ${f(cur.ans)}</span>`;
+const how=cur.ask==='dist'?`أ = ${cur.A}، ب = ${cur.B}، جـ<sup>٢</sup> = ${cur.A}<sup>٢</sup> + ${cur.B}<sup>٢</sup> = ${cur.S}، جـ = ${RT2(cur.S)} ≈ ${cur.ans}`:cur.ask==='c'?`<span class="ltr"><span class="rt"><span class="rad">${cur.a}<sup>٢</sup> + ${cur.b}<sup>٢</sup></span></span> = <span class="rt"><span class="rad">${cur.a*cur.a+cur.b*cur.b}</span></span> ≈ ${f(cur.ans)}</span>`:`<span class="ltr"><span class="rt"><span class="rad">${f(cur.c)}<sup>٢</sup> − ${cur.a}<sup>٢</sup></span></span> = <span class="rt"><span class="rad">${f(cur.c*cur.c-cur.a*cur.a)}</span></span> = ${f(cur.ans)}</span>`;
 o.innerHTML=(ok?'<span class="good">إجابة صحيحة!</span>':`<span class="no">ليست صحيحة.</span> الإجابة: <span class="ltr">${f(cur.ans)}</span>`)+`<br>${how}`;
 $('sc').textContent=sc;$('tr').textContent=tr;$('st').textContent=best};
 const conv=yes=>{tr++;const ok=yes===cur.ans;if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
@@ -284,6 +319,49 @@ $('sc').textContent=sc;$('tr').textContent=tr;$('st').textContent=best};
 $('qy').onclick=()=>conv(true);$('qn').onclick=()=>conv(false);
 $('qa').onkeydown=e=>{if(e.key==='Enter')$('qgo').click()};
 $('qnx').onclick=newQ;
+
+/* distance */
+const N=v=>v<0?`<span class="ng">-${-v}</span>`:v,PR=(x,y)=>`<span class="pr">(${N(x)}&lrm;،&lrm; ${N(y)})</span>`;
+const RT2=x=>`<span class="rt"><span class="rad">${x}</span></span>`,t1=v=>Math.round(v*10)/10;
+const D={p:[[3,0],[7,-5]],R:8,drag:null};const dsv=$('dsv');let dc={};
+function dDraw(skip){const W=dsv.clientWidth,H=dsv.clientHeight;if(!W)return;
+const R=D.R,cell=(Math.min(W,H)-36)/(2*R),cx=W/2,cy=H/2,X=x=>cx+x*cell,Y=y=>cy-y*cell;dc={cx,cy,cell};
+const ink=css('--ink'),ca=css('--a'),cb=css('--b'),cc=css('--c');let g='';
+for(let i=-R;i<=R;i++){g+=`<line x1="${X(i)}" y1="${Y(-R)}" x2="${X(i)}" y2="${Y(R)}" stroke="#d6e4f2"/><line x1="${X(-R)}" y1="${Y(i)}" x2="${X(R)}" y2="${Y(i)}" stroke="#d6e4f2"/>`}
+g+=`<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="${ink}" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="${ink}" stroke-width="1.6"/>`;
+const T=(x,y,t,col,sz=13,w=600)=>`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="${w}" text-anchor="middle" dominant-baseline="middle" font-family="Tajawal,sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${t}</text>`;
+if(cell>14)for(let i=-R;i<=R;i+=2)if(i){g+=T(X(i),Y(0)+12,i,'#5d7088',11,500)+T(X(0)-12,Y(i),i,'#5d7088',11,500)}
+g+=T(X(R)-6,Y(0)-12,'س',ink,15,800)+T(X(0)+12,Y(R)+6,'ص',ink,15,800)+T(X(0)-9,Y(0)+11,'م',ink,12,800);
+const[[x1,y1],[x2,y2]]=D.p,a=Math.abs(x2-x1),b=Math.abs(y2-y1);
+if(a&&b){const s=10*Math.sign(x1-x2),t=10*Math.sign(y2-y1);
+g+=`<polyline points="${X(x2)+s},${Y(y1)} ${X(x2)+s},${Y(y1)-t} ${X(x2)},${Y(y1)-t}" fill="none" stroke="${ink}"/>`}
+if(a)g+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y1)}" stroke="${ca}" stroke-width="3" stroke-dasharray="7 5"/>`+T((X(x1)+X(x2))/2,Y(y1)+(y2>y1?14:-14),'أ = '+a,ca,14,800);
+if(b)g+=`<line x1="${X(x2)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${cb}" stroke-width="3" stroke-dasharray="7 5"/>`+T(X(x2)+(x1<x2?26:-26),(Y(y1)+Y(y2))/2,'ب = '+b,cb,14,800);
+g+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${cc}" stroke-width="3.5"/>`;
+if(a&&b)g+=T((X(x1)+X(x2))/2+(y2<y1===x2>x1?-14:14),(Y(y1)+Y(y2))/2-12,'جـ',cc,16,800);
+D.p.forEach(([x,y],i)=>{g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="${i?cb:ca}" stroke="#fff" stroke-width="2.5"/>`+T(X(x),Y(y)+(y>=(i?y1:y2)?-20:20),`(${x}\u200E،\u200E ${y})`,ink,13,800).replace('<text','<text direction="ltr" unicode-bidi="embed"')});
+dsv.innerHTML=g;
+if(!skip){$('dx1').value=x1;$('dy1').value=y1;$('dx2').value=x2;$('dy2').value=y2}
+const s=a*a+b*b,d=Math.sqrt(s),o=$('dout');
+if(!s){o.innerHTML='النقطتان متطابقتان، فالمسافة بينهما صفر.';return}
+if(!a||!b){o.innerHTML=`النقطتان ${PR(x1,y1)} و ${PR(x2,y2)} على مستقيم ${a?'أفقي':'رأسي'} واحد، فلا نحتاج إلى مثلث: المسافة = عدد الوحدات بينهما = <b>${a+b}</b>`;return}
+const ex=Number.isInteger(d);
+o.innerHTML=`<ol><li>طول الضلع الأفقي: أ = ${a} وحدات، وطول الضلع الرأسي: ب = ${b} وحدات</li>
+<li>جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup> <span class="note">(نظرية فيثاغورس)</span></li>
+<li>جـ<sup>٢</sup> = ${a}<sup>٢</sup> + ${b}<sup>٢</sup> = ${a*a} + ${b*b} = ${s}</li>
+<li>جـ = ${RT2(s)} ${ex?'= '+d:'≈ '+t1(d)}</li></ol>
+<p class="good">المسافة بين النقطتين ${PR(x1,y1)} و ${PR(x2,y2)} ${ex?'=':'≈'} ${ex?d:t1(d)} وحدات${ex?'':' تقريبًا'}.</p>`}
+const dclamp=v=>Math.max(-D.R,Math.min(D.R,Math.round(v)));
+function dMove(e){const r=dsv.getBoundingClientRect(),x=dclamp((e.clientX-r.left-dc.cx)/dc.cell),y=dclamp(-(e.clientY-r.top-dc.cy)/dc.cell);
+const q=D.p[D.drag];if(q[0]!==x||q[1]!==y){D.p[D.drag]=[x,y];dDraw()}}
+dsv.addEventListener('pointerdown',e=>{const r=dsv.getBoundingClientRect(),px=(e.clientX-r.left-dc.cx)/dc.cell,py=-(e.clientY-r.top-dc.cy)/dc.cell;
+const dd=D.p.map(([x,y])=>Math.hypot(x-px,y-py));D.drag=dd[0]<=dd[1]?0:1;try{dsv.setPointerCapture(e.pointerId)}catch(_){}dMove(e)});
+dsv.addEventListener('pointermove',e=>{if(D.drag!==null)dMove(e)});
+dsv.addEventListener('pointerup',()=>{D.drag=null});dsv.addEventListener('pointercancel',()=>{D.drag=null});
+['dx1','dy1','dx2','dy2'].forEach((id,i)=>$(id).addEventListener('input',()=>{const v=W2($(id).value);if(isNaN(v))return;D.p[i>>1][i&1]=dclamp(v);dDraw(true)}));
+[['المثال',[3,0],[7,-5]],['ك',[2,0],[5,-4]],['ل',[3,1],[-2,4]],['م',[-3,-4],[2,-1]]].forEach(([n,p1,p2])=>{const e=document.createElement('button');e.className='chip';
+e.innerHTML=`${n}) ${PR(...p1)}، ${PR(...p2)}`;e.onclick=()=>{D.p=[[...p1],[...p2]];dDraw()};$('dpre').appendChild(e)});
+const dro=new ResizeObserver(()=>dDraw(true));dro.observe(dsv);dDraw();
 newQ();draw();
 }
 </script>
