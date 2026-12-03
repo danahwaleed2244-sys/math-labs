@@ -173,7 +173,7 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <h2>المسافة بين نقطتين في المستوى الإحداثي</h2>
 <p>يمكنك استعمال نظرية فيثاغورس لإيجاد المسافة بين نقطتين في المستوى الإحداثي.</p>
 <div class="box t2">لإيجاد المسافة بين نقطتين: مثّلي النقطتين في المستوى الإحداثي، ثم ارسمي مثلثًا قائم الزاوية تكون المسافة بين النقطتين وترًا له، ثم استعملي نظرية فيثاغورس لإيجاد المسافة.</div>
-<div class="ex"><b>مثال:</b> مثّلي الزوجين المرتبين <span class="pr">(3&lrm;،&lrm; 0)</span>، <span class="pr">(7&lrm;،&lrm; <span class="ng">-5</span>)</span> في المستوى الإحداثي، ثم أوجدي المسافة جـ بينهما.<br>
+<div class="ex"><b>مثال:</b> مثّلي الزوجين المرتبين <span class="pr">(3&lrm;،&lrm; 0)</span>، <span class="pr">(7&lrm;،&lrm; <span class="ng">5-</span>)</span> في المستوى الإحداثي، ثم أوجدي المسافة جـ بينهما.<br>
 جـ<sup>٢</sup> = أ<sup>٢</sup> + ب<sup>٢</sup> &nbsp;<span class="note">(نظرية فيثاغورس)</span><br>
 جـ<sup>٢</sup> = 4<sup>٢</sup> + 5<sup>٢</sup> &nbsp;<span class="note">(أ = 4، ب = 5)</span><br>
 جـ<sup>٢</sup> = 41 &nbsp;<span class="note">(4<sup>٢</sup> + 5<sup>٢</sup> = 16 + 25 = 41)</span><br>
@@ -215,7 +215,7 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 {
 const AR='٠١٢٣٤٥٦٧٨٩';
 const toA=s=>s.replace(/(\d)\.(\d)/g,'$1,$2').replace(/\d/g,d=>AR[d]);
-const W2=s=>{s=String(s).trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');return s===''?NaN:Number(s)};
+const W2=s=>{s=String(s).trim().replace(/^(.*[0-9٠-٩])\s*[-−]$/,'-$1').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');return s===''?NaN:Number(s)};
 const arAll=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const pt=t.parentNode&&t.parentNode.nodeName;if(pt==='SCRIPT'||pt==='STYLE')continue;const v=toA(t.data);if(v!==t.data)t.data=v}};
 new MutationObserver(()=>arAll(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
 arAll(document.body);
@@ -334,7 +334,7 @@ $('qa').onkeydown=e=>{if(e.key==='Enter')$('qgo').click()};
 $('qnx').onclick=newQ;
 
 /* distance */
-const N=v=>v<0?`<span class="ng">-${-v}</span>`:v,PR=(x,y)=>`<span class="pr">(${N(x)}&lrm;،&lrm; ${N(y)})</span>`;
+const sg=v=>v<0?`${-v}-`:`${v}`,N=v=>v<0?`<span class="ng">${-v}-</span>`:v,PR=(x,y)=>`<span class="pr">(${N(x)}&lrm;،&lrm; ${N(y)})</span>`;
 const RT2=x=>`<span class="rt"><span class="rad">${x}</span></span>`,t1=v=>Math.round(v*10)/10;
 const D={p:[[3,0],[7,-5]],R:8,drag:null};const dsv=$('dsv');let dc={};
 function dDraw(skip){const W=dsv.clientWidth,H=dsv.clientHeight;if(!W)return;
@@ -343,7 +343,7 @@ const ink=css('--ink'),ca=css('--a'),cb=css('--b'),cc=css('--c');let g='';
 for(let i=-R;i<=R;i++){g+=`<line x1="${X(i)}" y1="${Y(-R)}" x2="${X(i)}" y2="${Y(R)}" stroke="#d6e4f2"/><line x1="${X(-R)}" y1="${Y(i)}" x2="${X(R)}" y2="${Y(i)}" stroke="#d6e4f2"/>`}
 g+=`<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="${ink}" stroke-width="1.6"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="${ink}" stroke-width="1.6"/>`;
 const T=(x,y,t,col,sz=13,w=600)=>`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="${w}" text-anchor="middle" dominant-baseline="middle" font-family="Tajawal,sans-serif" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${t}</text>`;
-if(cell>14)for(let i=-R;i<=R;i+=2)if(i){g+=T(X(i),Y(0)+12,i,'#5d7088',11,500)+T(X(0)-12,Y(i),i,'#5d7088',11,500)}
+if(cell>14)for(let i=-R;i<=R;i+=2)if(i){g+=(T(X(i),Y(0)+12,sg(i),'#5d7088',11,500)+T(X(0)-12,Y(i),sg(i),'#5d7088',11,500)).replace(/<text/g,'<text direction="ltr" unicode-bidi="embed"')}
 g+=T(X(R)-6,Y(0)-12,'س',ink,15,800)+T(X(0)+12,Y(R)+6,'ص',ink,15,800)+T(X(0)-9,Y(0)+11,'م',ink,12,800);
 const[[x1,y1],[x2,y2]]=D.p,a=Math.abs(x2-x1),b=Math.abs(y2-y1);
 if(a&&b){const s=10*Math.sign(x1-x2),t=10*Math.sign(y2-y1);
@@ -352,9 +352,9 @@ if(a)g+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y1)}" stroke="$
 if(b)g+=`<line x1="${X(x2)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${cb}" stroke-width="3" stroke-dasharray="7 5"/>`+T(X(x2)+(x1<x2?26:-26),(Y(y1)+Y(y2))/2,'ب = '+b,cb,14,800);
 g+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${cc}" stroke-width="3.5"/>`;
 if(a&&b)g+=T((X(x1)+X(x2))/2+(y2<y1===x2>x1?-14:14),(Y(y1)+Y(y2))/2-12,'جـ',cc,16,800);
-D.p.forEach(([x,y],i)=>{g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="${i?cb:ca}" stroke="#fff" stroke-width="2.5"/>`+T(X(x),Y(y)+(y>=(i?y1:y2)?-20:20),`(${x}\u200E،\u200E ${y})`,ink,13,800).replace('<text','<text direction="ltr" unicode-bidi="embed"')});
+D.p.forEach(([x,y],i)=>{g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="${i?cb:ca}" stroke="#fff" stroke-width="2.5"/>`+T(X(x),Y(y)+(y>=(i?y1:y2)?-20:20),`(${sg(x)}\u200E،\u200E ${sg(y)})`,ink,13,800).replace('<text','<text direction="ltr" unicode-bidi="embed"')});
 dsv.innerHTML=g;
-if(!skip){$('dx1').value=x1;$('dy1').value=y1;$('dx2').value=x2;$('dy2').value=y2}
+if(!skip){[x1,y1,x2,y2].forEach((v,i)=>$(['dx1','dy1','dx2','dy2'][i]).value=toA(sg(v)))}
 const s=a*a+b*b,d=Math.sqrt(s),o=$('dout');
 if(!s){o.innerHTML='النقطتان متطابقتان، فالمسافة بينهما صفر.';return}
 if(!a||!b){o.innerHTML=`النقطتان ${PR(x1,y1)} و ${PR(x2,y2)} على مستقيم ${a?'أفقي':'رأسي'} واحد، فلا نحتاج إلى مثلث: المسافة = عدد الوحدات بينهما = <b>${a+b}</b>`;return}
