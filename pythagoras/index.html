@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر فيثاغورس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly math-class lab bench, clear and encouraging
+   IDEA: a sheet of graph paper on the teacher's desk, squares drawn on each side
+   PICTURE: the live right triangle with its three coloured squares, large, at the top
+   COLOUR and TYPE: graph-paper white, ink navy, square a = blue, b = coral, c = violet; Reem Kufi + Tajawal
+   LAYOUT: title, then drawing beside the controls; stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#14201f);--grid:light-dark(#f1e6cf,#1e2d2b);--ink:light-dark(#1d2b2a,#eef4f2);--mute:light-dark(#5e6b66,#9fb3ad);
+--card:light-dark(#ffffff,#1a2827);--line:light-dark(#e8dcc2,#2d403d);
+--a:#0f9d8f;--b:#e2577a;--c:#4a5bf0;--ok:#16935a;--bad:#d23b3b}
+.lesson h2{font:700 24px/1.3 "Reem Kufi",Tajawal,sans-serif;margin:22px 0 8px}.lesson h2:first-child{margin-top:0}
+.lesson p{margin:6px 0;max-width:70ch}
+.box{border-inline-start:5px solid var(--c);background:light-dark(#f4f5ff,#202b4a);padding:12px 16px;border-radius:10px;margin:10px 0;font-weight:700}
+.box.t2{border-color:var(--a);background:light-dark(#eaf8f6,#17312e)}
+.ex{background:light-dark(#fff6e3,#2a2a1c);border-radius:10px;padding:10px 16px;margin:10px 0}
+.yn{display:none;gap:10px;flex-wrap:wrap;margin:10px 0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;
+background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 48px}
+h1{font:700 clamp(30px,5vw,46px)/1.1 "Reem Kufi",Tajawal,sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 18px}
+.ltr{unicode-bidi:isolate;display:inline-block}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{font:700 16px Tajawal,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px -18px #14213d55}
+.fig{position:relative;min-height:420px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{margin-bottom:14px}.ctl label{display:flex;justify-content:space-between;font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.va{color:var(--a)}.vb{color:var(--b)}.vc{color:var(--c)}
+sup{font-size:.62em;line-height:0;vertical-align:.75em}
+.eq{font:800 clamp(19px,2.6vw,24px)/1.5 Tajawal,sans-serif;text-align:center;padding:12px;border-radius:12px;background:light-dark(#f3f5fc,#1b2440);margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 15px Tajawal,sans-serif;min-height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--c)}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--c)}
+.note{color:var(--mute);font-size:15px;margin:8px 0 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:12px 0}
+.row label{display:block;font-weight:700;margin-bottom:4px}
+input[type=number],select{width:100%;font:600 17px Tajawal,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.go{font:800 17px Tajawal,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--c);color:#fff;cursor:pointer}
+.go.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.out{margin-top:14px;padding:14px;border-radius:12px;background:light-dark(#f3f5fc,#1b2440);min-height:56px}
+.out ol{margin:0;padding-inline-start:20px}.out li{margin:4px 0}
+.good{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+.score{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}
+.score b{font-size:22px}
+.q{font:700 clamp(19px,2.5vw,22px)/1.6 Tajawal,sans-serif;margin:6px 0 4px}
+.qfig{height:190px;position:relative}.qfig svg{position:absolute;inset:0;width:100%;height:100%}
+table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+@media(prefers-reduced-motion:no-preference){.fig polygon{transition:all .25s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>مختبر نظرية فيثاغورس</h1>
+<p class="sub">في كل مثلث قائم الزاوية: مساحة المربع المرسوم على الوتر = مجموع مساحتي المربعين المرسومين على الضلعين القائمين. <span class="ltr"><sup>٢</sup>أ + <sup>٢</sup>ب = <sup>٢</sup>جـ</span></p>
+
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="p0">1. الدرس</button>
+<button role="tab" aria-selected="false" data-t="p1">2. جرّبي بنفسك</button>
+<button role="tab" aria-selected="false" data-t="p2">3. أوجد الضلع المجهول</button>
+<button role="tab" aria-selected="false" data-t="p3">4. عكس النظرية: هل المثلث قائم؟</button>
+<button role="tab" aria-selected="false" data-t="p4">5. تدريب ونقاط</button>
+</div>
+
+<section class="panel on lesson" id="p0">
+<div class="card">
+<h2>أولًا: أجزاء المثلث القائم</h2>
+<p>المثلث القائم فيه زاوية قياسها <span class="ltr">90°</span>. الضلعان اللذان يصنعان الزاوية القائمة يسمّيان <b>الضلعين القائمين</b> <span class="ltr">(أ، ب)</span>، والضلع المقابل للزاوية القائمة يسمّى <b>الوتر</b> <span class="ltr">(جـ)</span>، وهو أطول أضلاع المثلث.</p>
+
+<h2>ثانيًا: نظرية فيثاغورس</h2>
+<div class="box">في المثلث القائم: مربع طول الوتر يساوي مجموع مربعي طولي الضلعين القائمين.<br><span class="ltr"><sup>٢</sup>جـ = <sup>٢</sup>أ + <sup>٢</sup>ب</span></div>
+<p>معناها بالمساحات: لو رسمنا مربعًا على كل ضلع، تكون مساحة المربع المرسوم على الوتر مساوية لمجموع مساحتي المربعين الآخرين. جرّبيها بنفسك في قسم «2. جرّبي بنفسك».</p>
+<div class="ex"><b>مثال 1:</b> مثلث قائم ضلعاه القائمان 6 و 8. أوجد طول الوتر.<br>
+<span class="ltr"><sup>٢</sup>جـ = <sup>٢</sup>6 + <sup>٢</sup>8 = 36 + 64 = 100 ⇐ جـ = √100 = 10</span></div>
+<div class="ex"><b>مثال 2:</b> مثلث قائم طول وتره 13 وأحد ضلعيه القائمين 5. أوجد الضلع الآخر.<br>
+<span class="ltr"><sup>٢</sup>ب = <sup>٢</sup>جـ − <sup>٢</sup>أ = 169 − 25 = 144 ⇐ ب = 12</span></div>
+
+<h2>ثالثًا: عكس نظرية فيثاغورس</h2>
+<div class="box t2">إذا كان مربع طول أطول ضلع في مثلث يساوي مجموع مربعي طولي الضلعين الآخرين، فإن المثلث قائم الزاوية، والزاوية القائمة تقابل الضلع الأطول.<br><span class="ltr"><sup>٢</sup>جـ = <sup>٢</sup>أ + <sup>٢</sup>ب ⇐ المثلث قائم</span></div>
+<p><b>خطوات التحقق:</b></p>
+<p>1. حدّدي أطول ضلع، وسمّيه <span class="ltr">جـ</span>.</p>
+<p>2. احسبي <span class="ltr"><sup>٢</sup>أ + <sup>٢</sup>ب</span> واحسبي <span class="ltr"><sup>٢</sup>جـ</span>.</p>
+<p>3. قارني: إذا تساويا فالمثلث قائم، وإلا فليس قائمًا.</p>
+<div class="ex"><b>مثال 3:</b> هل المثلث الذي أطوال أضلاعه 9، 12، 15 قائم؟<br>
+<span class="ltr"><sup>٢</sup>9 + <sup>٢</sup>12 = 81 + 144 = 225</span> و <span class="ltr"><sup>٢</sup>15 = 225</span>. متساويان، إذن المثلث قائم.</div>
+<div class="ex"><b>مثال 4:</b> هل المثلث الذي أطوال أضلاعه 4، 5، 7 قائم؟<br>
+<span class="ltr"><sup>٢</sup>4 + <sup>٢</sup>5 = 16 + 25 = 41</span> و <span class="ltr"><sup>٢</sup>7 = 49</span>. غير متساويين، إذن المثلث ليس قائمًا.</div>
+<p><b>إثراء:</b> إذا كان <span class="ltr"><sup>٢</sup>أ + <sup>٢</sup>ب &gt; <sup>٢</sup>جـ</span> فالمثلث حاد الزوايا، وإذا كان <span class="ltr"><sup>٢</sup>أ + <sup>٢</sup>ب &lt; <sup>٢</sup>جـ</span> فهو منفرج الزاوية.</p>
+
+<h2>رابعًا: ثلاثيات فيثاغورس</h2>
+<p>هي ثلاثة أعداد صحيحة تحقق النظرية، مثل: <span class="ltr">(3، 4، 5)</span>، <span class="ltr">(5، 12، 13)</span>، <span class="ltr">(8، 15، 17)</span>، <span class="ltr">(7، 24، 25)</span>. وأي مضاعف لها ثلاثية أيضًا، مثل <span class="ltr">(6، 8، 10)</span>.</p>
+</div>
+</section>
+
+<section class="panel" id="p1">
+<div class="lab">
+<div class="fig" id="fig"><svg id="sv"></svg></div>
+<div class="card">
+<div class="ctl"><label for="ra"><span>الضلع القائم <span class="ltr va">أ</span></span><span class="va ltr" id="la">3</span></label><input type="range" id="ra" min="1" max="15" step="1" value="3"></div>
+<div class="ctl"><label for="rb"><span>الضلع القائم <span class="ltr vb">ب</span></span><span class="vb ltr" id="lb">4</span></label><input type="range" id="rb" min="1" max="15" step="1" value="4"></div>
+<div class="eq" id="eq"></div>
+<label class="tog"><input type="checkbox" id="cells" checked> أظهر مربعات الوحدة لعدّ المساحة</label>
+<p class="note">ثلاثيات فيثاغورس مشهورة (أضلاع أعداد صحيحة):</p>
+<div class="chips" id="pre"></div>
+<p class="note" id="obs"></p>
+</div>
+</div>
+</section>
+
+<section class="panel" id="p2">
+<div class="card">
+<div class="row">
+<div><label for="mk">ماذا تريدين أن تحسبي؟</label><select id="mk"><option value="c">الوتر جـ</option><option value="leg">ضلع قائم مجهول</option></select></div>
+<div><label for="m1" id="l1">الضلع القائم أ</label><input type="text" id="m1" value="٦" min="0" step="any" inputmode="decimal"></div>
+<div><label for="m2" id="l2">الضلع القائم ب</label><input type="text" id="m2" value="٨" min="0" step="any" inputmode="decimal"></div>
+</div>
+<button class="go" id="mgo">احسبي وأظهري الخطوات</button>
+<div class="out" id="mout"></div>
+</div>
+</section>
+
+<section class="panel" id="p3">
+<div class="card">
+<p style="margin-top:0">أدخلي أطوال أضلاع أي مثلث، وسنستخدم <b>عكس نظرية فيثاغورس</b> لنعرف هل هو قائم الزاوية.</p>
+<div class="row">
+<div><label for="s1">الضلع الأول</label><input type="text" id="s1" value="٧" step="any" inputmode="decimal"></div>
+<div><label for="s2">الضلع الثاني</label><input type="text" id="s2" value="٢٤" step="any" inputmode="decimal"></div>
+<div><label for="s3">الضلع الثالث</label><input type="text" id="s3" value="٢٥" step="any" inputmode="decimal"></div>
+</div>
+<button class="go" id="sgo">افحصي المثلث</button>
+<div class="out" id="sout"></div>
+</div>
+</section>
+
+<section class="panel" id="p4">
+<div class="card">
+<div class="score"><span>الصحيحة: <b id="sc">0</b></span><span>المحاولات: <b id="tr">0</b></span><span>أفضل سلسلة: <b id="st">0</b></span></div>
+<div class="qfig"><svg id="qsv"></svg></div>
+<p class="q" id="qt"></p>
+<p class="note">قرّبي الإجابة لأقرب جزء من مئة إذا لم تكن عددًا صحيحًا.</p>
+<div class="row" id="qnum"><div><label for="qa">إجابتك</label><input type="text" id="qa" step="any" inputmode="decimal"></div></div>
+<div class="yn" id="qyn"><button class="go" id="qy">نعم، قائم</button><button class="go" id="qn">لا، ليس قائمًا</button></div>
+<button class="go" id="qgo">تحقق</button> <button class="go alt" id="qnx">سؤال جديد</button>
+<div class="out" id="qout"></div>
+</div>
+</section>
+</div>
+
+<script>
+{
+const AR='٠١٢٣٤٥٦٧٨٩';
+const toA=s=>s.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AR[d]);
+const W2=s=>{s=String(s).trim().replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');return s===''?NaN:Number(s)};
+const arAll=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const pt=t.parentNode&&t.parentNode.nodeName;if(pt==='SCRIPT'||pt==='STYLE')continue;const v=toA(t.data);if(v!==t.data)t.data=v}};
+new MutationObserver(()=>arAll(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
+arAll(document.body);
+const $=id=>document.getElementById(id);
+const f=x=>Number.isInteger(x)?String(x):(+x.toFixed(2)).toString();
+const NS='http://www.w3.org/2000/svg';
+
+/* tabs */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.t));
+if(b.dataset.t==='p1')draw();if(b.dataset.t==='p4')drawQ();});
+
+/* lab drawing */
+const sv=$('sv'),ra=$('ra'),rb=$('rb'),cells=$('cells');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){
+const a=+ra.value,b=+rb.value,c=Math.hypot(a,b),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+$('la').textContent=a;$('lb').textContent=b;
+const x0=-b,x1=a+b,y0=-a,y1=b+a,pad=34,k=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+const ox=(W-k*(x1-x0))/2-k*x0,oy=(H-k*(y1-y0))/2+k*y1;
+const P=([x,y])=>(ox+k*x).toFixed(1)+','+(oy-k*y).toFixed(1);
+const poly=(pts,col,op)=>`<polygon points="${pts.map(P).join(' ')}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+const ln=(p,q,col)=>`<line x1="${P(p).split(',')[0]}" y1="${P(p).split(',')[1]}" x2="${P(q).split(',')[0]}" y2="${P(q).split(',')[1]}" stroke="${col}" stroke-opacity=".45" stroke-width="1"/>`;
+const C=[0,0],B=[a,0],A=[0,b],n=[b,a];
+const sqA=[C,B,[a,-a],[0,-a]],sqB=[C,A,[-b,b],[-b,0]],sqC=[B,A,[A[0]+n[0],A[1]+n[1]],[B[0]+n[0],B[1]+n[1]]];
+const ca=css('--a'),cb=css('--b'),cc=css('--c'),ink=css('--ink');
+let g='';
+g+=poly(sqA,ca,.16)+poly(sqB,cb,.16)+poly(sqC,cc,.16);
+if(cells.checked){
+for(let i=1;i<a;i++){g+=ln([i,0],[i,-a],ca)+ln([0,-i],[a,-i],ca);}
+for(let i=1;i<b;i++){g+=ln([-i,0],[-i,b],cb)+ln([0,i],[-b,i],cb);}
+const u=[(A[0]-B[0])/c,(A[1]-B[1])/c],v=[n[0]/c,n[1]/c];
+for(let i=1;i<c;i++){
+g+=ln([B[0]+u[0]*i,B[1]+u[1]*i],[B[0]+u[0]*i+n[0],B[1]+u[1]*i+n[1]],cc);
+g+=ln([B[0]+v[0]*i,B[1]+v[1]*i],[A[0]+v[0]*i,A[1]+v[1]*i],cc);}}
+g+=poly([C,B,A],ink,.08);
+const s=Math.min(14,k*Math.min(a,b)*.3);
+g+=`<polyline points="${P([s/k,0])} ${P([s/k,s/k])} ${P([0,s/k])}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
+const txt=(p,t,col,sz)=>{const[x,y]=P(p).split(',');return`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" font-weight="800" text-anchor="middle" dominant-baseline="middle" font-family="Tajawal,sans-serif">${t}</text>`};
+const fs=Math.max(12,Math.min(22,k*1.1));
+g+=txt([a/2,-a/2],a*a,ca,fs+4)+txt([-b/2,b/2],b*b,cb,fs+4);
+g+=txt([(B[0]+A[0]+n[0])/2,(B[1]+A[1]+n[1])/2],f(c*c),cc,fs+4);
+g+=txt([a/2,-.03*(a+b)-fs/k*.1],'',ink,fs);
+sv.innerHTML=g;
+const a2=a*a,b2=b*b,c2=a2+b2;
+$('eq').innerHTML=`<span class="va"><sup>٢</sup>${a}</span> + <span class="vb"><sup>٢</sup>${b}</span> = <span class="va">${a2}</span> + <span class="vb">${b2}</span> = <span class="vc">${c2}</span><br><span class="vc">جـ = √${c2} ${Number.isInteger(c)?'= '+c:'≈ '+f(c)}</span>`;
+$('obs').innerHTML=Number.isInteger(c)
+?`<span class="good">ممتاز!</span> الأضلاع <span class="ltr">(${a}، ${b}، ${c})</span> ثلاثية فيثاغورس: كلها أعداد صحيحة. عُدّي مربعات الوحدة في المربع البنفسجي: ${c2} مربعًا.`
+:`الوتر هنا ليس عددًا صحيحًا <span class="ltr">(≈ ${f(c)})</span>، لكن العلاقة تبقى صحيحة: ${a2} + ${b2} = ${c2}.`;
+}
+[[3,4],[6,8],[5,12],[9,12],[8,15],[1,1]].forEach(([a,b])=>{const e=document.createElement('button');e.className='chip';
+e.textContent=`${a}، ${b}، ${f(Math.hypot(a,b))}`;e.onclick=()=>{ra.value=a;rb.value=b;draw()};$('pre').appendChild(e)});
+ra.oninput=rb.oninput=cells.onchange=draw;
+const ro=new ResizeObserver(draw);ro.observe(sv);
+
+/* missing side */
+const mk=$('mk');
+mk.onchange=()=>{const L=mk.value==='leg';$('l1').textContent=L?'الوتر جـ':'الضلع القائم أ';$('l2').textContent=L?'الضلع القائم المعلوم':'الضلع القائم ب';
+if(L){$('m1').value='١٣';$('m2').value='٥'}else{$('m1').value='٦';$('m2').value='٨'}$('mout').innerHTML=''};
+$('mgo').onclick=()=>{const x=W2($('m1').value),y=W2($('m2').value),o=$('mout');
+if(!(x>0&&y>0)){o.innerHTML='<span class="no">أدخلي طولين موجبين.</span>';return}
+if(mk.value==='c'){const s=x*x+y*y,r=Math.sqrt(s);
+o.innerHTML=`<ol><li><span class="ltr"><sup>٢</sup>جـ = <sup>٢</sup>أ + <sup>٢</sup>ب</span></li><li><span class="ltr"><sup>٢</sup>جـ = <sup>٢</sup>${f(x)} + <sup>٢</sup>${f(y)} = ${f(x*x)} + ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">جـ = √${f(s)} ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الوتر ≈ <span class="ltr">${f(r)}</span></p>`}
+else{if(y>=x){o.innerHTML='<span class="no">الوتر يجب أن يكون أطول ضلع في المثلث القائم. تأكدي أن الوتر أكبر من الضلع المعلوم.</span>';return}
+const s=x*x-y*y,r=Math.sqrt(s);
+o.innerHTML=`<ol><li><span class="ltr"><sup>٢</sup>أ = <sup>٢</sup>جـ − <sup>٢</sup>ب</span></li><li><span class="ltr"><sup>٢</sup>أ = <sup>٢</sup>${f(x)} − <sup>٢</sup>${f(y)} = ${f(x*x)} − ${f(y*y)} = ${f(s)}</span></li><li><span class="ltr">أ = √${f(s)} ${Number.isInteger(r)?'= ':'≈ '}${f(r)}</span></li></ol><p class="good">طول الضلع المجهول ≈ <span class="ltr">${f(r)}</span></p>`}};
+
+/* converse */
+$('sgo').onclick=()=>{const v=[W2($('s1').value),W2($('s2').value),W2($('s3').value)].sort((p,q)=>p-q),o=$('sout');
+if(!(v[0]>0)){o.innerHTML='<span class="no">أدخلي ثلاثة أطوال موجبة.</span>';return}
+const[p,q,r]=v;
+if(p+q<=r){o.innerHTML=`<span class="no">هذه الأطوال لا تكوّن مثلثًا أصلًا</span>، لأن مجموع الضلعين الأصغرين <span class="ltr">(${f(p)} + ${f(q)} = ${f(p+q)})</span> ليس أكبر من الضلع الأكبر.`;return}
+const L=p*p+q*q,R=r*r,eq=Math.abs(L-R)<1e-9*Math.max(1,R);
+const kind=eq?'<span class="good">المثلث قائم الزاوية ✓</span>':L>R?'<span class="no">المثلث ليس قائمًا — هو حاد الزوايا</span> (لأن مجموع المربعين أكبر من مربع الضلع الأكبر)':'<span class="no">المثلث ليس قائمًا — هو منفرج الزاوية</span> (لأن مجموع المربعين أصغر من مربع الضلع الأكبر)';
+o.innerHTML=`<ol><li>أكبر ضلع هو <span class="ltr">${f(r)}</span>، فهو الوتر المحتمل.</li><li><span class="ltr"><sup>٢</sup>${f(p)} + <sup>٢</sup>${f(q)} = ${f(p*p)} + ${f(q*q)} = ${f(L)}</span></li><li><span class="ltr"><sup>٢</sup>${f(r)} = ${f(R)}</span></li></ol><p>${kind}</p>`};
+
+/* practice */
+const T=[[3,4],[5,12],[6,8],[8,15],[7,24],[9,12],[20,21],[2,3],[1,2],[4,7],[5,5],[10,24]];
+let cur,sc=0,tr=0,run=0,best=0;
+const RT=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[7,24,25],[9,12,15],[12,16,20]],NR=[[4,5,7],[5,7,9],[6,8,11],[2,3,4],[7,8,10],[5,12,14],[6,9,12]];
+const pick=x=>x[Math.floor(Math.random()*x.length)];
+function setMode(conv){$('qnum').style.display=conv?'none':'';$('qgo').style.display=conv?'none':'';$('qyn').style.display=conv?'flex':'none';$('qsv').parentNode.style.display=conv?'none':''}
+function newQ(){const[a,b]=pick(T),c=Math.hypot(a,b),r=Math.random(),t=r<.35?'c':r<.65?'leg':'conv';
+if(t==='conv'){const right=Math.random()<.5,s=[...pick(right?RT:NR)].sort(()=>Math.random()-.5);
+cur={ask:'conv',ans:right,s,text:`هل المثلث الذي أطوال أضلاعه ${s.join('، ')} قائم الزاوية؟`};
+$('qt').textContent=cur.text;$('qout').innerHTML='';setMode(true);return}
+setMode(false);
+cur=t==='c'?{a,b,c,ask:'c',ans:c,text:`مثلث قائم ضلعاه القائمان ${a} و ${b}. ما طول الوتر؟`}
+:{a,b,c,ask:'b',ans:b,text:`مثلث قائم طول وتره ${f(c)} وأحد ضلعيه القائمين ${a}. ما طول الضلع الآخر؟`};
+$('qt').textContent=cur.text;$('qa').value='';$('qout').innerHTML='';drawQ()}
+function drawQ(){const s=$('qsv'),W=s.clientWidth,H=s.clientHeight;if(!W||!cur||cur.ask==='conv')return;
+const{a,b,c,ask}=cur,k=Math.min((W-120)/a,(H-50)/b),x0=(W+k*a)/2,y0=H-22;
+const X=x0-k*a,Y=y0-k*b,ink=css('--ink');
+const lab=(x,y,t,col)=>`<text x="${x}" y="${y}" fill="${col}" font-size="17" font-weight="800" text-anchor="middle" font-family="Tajawal,sans-serif">${t}</text>`;
+s.innerHTML=`<polygon points="${x0},${y0} ${X},${y0} ${x0},${Y}" fill="${css('--c')}" fill-opacity=".1" stroke="${ink}" stroke-width="2"/>
+<polyline points="${x0-12},${y0} ${x0-12},${y0-12} ${x0},${y0-12}" fill="none" stroke="${ink}"/>`+
+lab((x0+X)/2,y0+18,a,css('--a'))+lab(x0+22,(y0+Y)/2,ask==='b'?'?':b,css('--b'))+lab((X+x0)/2-14,(y0+Y)/2-8,ask==='c'?'?':f(c),css('--c'))}
+const qro=new ResizeObserver(drawQ);qro.observe($('qsv'));
+$('qgo').onclick=()=>{const v=W2($('qa').value),o=$('qout');if(isNaN(v)){o.innerHTML='<span class="no">اكتبي إجابتك أولًا.</span>';return}
+tr++;const ok=Math.abs(v-cur.ans)<=.05;
+if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
+const how=cur.ask==='c'?`<span class="ltr">√(<sup>٢</sup>${cur.a} + <sup>٢</sup>${cur.b}) = √${cur.a*cur.a+cur.b*cur.b} ≈ ${f(cur.ans)}</span>`:`<span class="ltr">√(<sup>٢</sup>${f(cur.c)} − <sup>٢</sup>${cur.a}) = √${f(cur.c*cur.c-cur.a*cur.a)} = ${f(cur.ans)}</span>`;
+o.innerHTML=(ok?'<span class="good">إجابة صحيحة!</span>':`<span class="no">ليست صحيحة.</span> الإجابة: <span class="ltr">${f(cur.ans)}</span>`)+`<br>${how}`;
+$('sc').textContent=sc;$('tr').textContent=tr;$('st').textContent=best};
+const conv=yes=>{tr++;const ok=yes===cur.ans;if(ok){sc++;run++;best=Math.max(best,run)}else run=0;
+const[p,q,r]=[...cur.s].sort((x,y)=>x-y);
+$('qout').innerHTML=(ok?'<span class="good">إجابة صحيحة!</span>':'<span class="no">ليست صحيحة.</span>')+`<br><span class="ltr"><sup>٢</sup>${p} + <sup>٢</sup>${q} = ${p*p+q*q}</span> و <span class="ltr"><sup>٢</sup>${r} = ${r*r}</span>، إذن المثلث ${cur.ans?'قائم':'ليس قائمًا'}.`;
+$('sc').textContent=sc;$('tr').textContent=tr;$('st').textContent=best};
+$('qy').onclick=()=>conv(true);$('qn').onclick=()=>conv(false);
+$('qa').onkeydown=e=>{if(e.key==='Enter')$('qgo').click()};
+$('qnx').onclick=newQ;
+newQ();draw();
+}
+</script>
+</body>
+</html>
