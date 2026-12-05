@@ -204,7 +204,7 @@ dialog h3{margin:0;font:800 18px var(--fh)}
 <button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
 <button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
 <button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
-<button type="button" data-k="0">٠</button><button type="button" data-k=".">.</button><button type="button" data-k="180" style="font-size:17px">١٨٠</button><button type="button" class="eqk" data-k="=">=</button>
+<button type="button" data-k="0">٠</button><button type="button" data-k=".">٫</button><button type="button" data-k="180" style="font-size:17px">١٨٠</button><button type="button" class="eqk" data-k="=">=</button>
 </div></div></dialog>
 <dialog id="wheel"><div class="dlg">
 <header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
@@ -532,12 +532,12 @@ function evalExpr(str){let i=0;const peek=()=>str[i];
  const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
  const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
  const v=add();if(i<str.length)throw 0;return v}
-function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8).replace(/٫/g,'.')}
-function calcUpd(res){$('cEx').textContent=AR(show(cx)).replace(/٫/g,'.');if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
+function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8)}
+function calcUpd(res){$('cEx').textContent=AR(show(cx));if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
 function press(k){
  if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
  if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
- if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx)).replace(/٫/g,'.')+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx))+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
  if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
  if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
  if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
