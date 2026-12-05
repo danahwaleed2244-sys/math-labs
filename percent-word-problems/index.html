@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسائل النسبة المئوية من واقع الحياة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky progress bar, lesson tabs, one card per problem. Palette: deep teal ink, sea-blue accent, amber for sources. */
+:root{color-scheme:light only;--bg:#f6f4ee;--card:#fffefb;--ink:#27384a;--mute:#6a7886;--line:#e0dccf;--acc:#3f7f93;--acc2:#e6f0f2;--good:#3d8a5c;--goodbg:#e8f4ec;--bad:#b4574c;--badbg:#f9ebe8;--amber:#8d6a2a;--amberbg:#f7efd9;--fh:'Cairo','Tajawal',system-ui,sans-serif;--fb:'Tajawal','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:18px;line-height:1.85}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 60px}
+header.top{padding:26px 0 8px}
+h1{font-family:var(--fh);font-weight:800;font-size:30px;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0;font-size:16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pill{font-family:var(--fh);font-weight:600;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 14px}
+.pill b{color:var(--acc)}
+.prog{flex:1;min-width:140px;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.reset{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:2px 12px;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:0 0 auto;font:inherit;font-size:15px;line-height:1.5;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;cursor:pointer;text-align:center}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab small{display:block;font-size:12px;opacity:.85}
+.lh{font-family:var(--fh);font-weight:800;font-size:21px;margin:26px 0 4px;color:var(--acc)}
+.lh span{font-weight:600;font-size:15px;color:var(--mute);margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;border-right:6px solid var(--line)}
+.card.ok{border-right-color:var(--good)}.card.no{border-right-color:var(--bad)}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.no-n{font-family:var(--fh);font-weight:800;background:var(--acc2);color:var(--acc);border-radius:8px;padding:0 10px;font-size:15px}
+.src{background:var(--amberbg);color:var(--amber);border-radius:8px;padding:0 10px;font-size:14px;font-weight:700}
+.q{margin:4px 0 10px}
+.q b.t{font-family:var(--fh);color:var(--acc)}
+.fig{margin:8px 0 12px;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+.fig table{border-collapse:collapse;font-size:16px}
+.fig td,.fig th{border:1px solid var(--line);padding:2px 12px;text-align:center}
+.fig th{background:var(--acc2)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+.ans{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ans input[type=text]{font:inherit;width:170px;border:2px solid var(--line);border-radius:10px;padding:2px 12px;background:var(--bg);color:var(--ink);text-align:center;direction:ltr}
+.ans input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.unit{color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:4px 0 10px}
+.opt{font:inherit;text-align:right;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:var(--acc2)}
+.opt .l{font-family:var(--fh);font-weight:800;color:var(--acc);min-width:1.4em}
+.seg{display:flex;gap:6px}
+.seg .opt{padding:2px 14px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:4px 20px;cursor:pointer;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;color:var(--acc);border:2px solid var(--acc)}
+.fb{margin-top:10px;border-radius:10px;padding:6px 14px;font-weight:700}
+.fb.ok{background:var(--goodbg);color:var(--good)}.fb.no{background:var(--badbg);color:var(--bad)}
+.sol{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;background:var(--bg)}
+.sol h4{margin:0 0 4px;font-family:var(--fh);font-size:16px;color:var(--acc)}
+.sol ol{margin:0;padding:0 22px 0 0}
+.sol li{margin:2px 0}
+.sol .fin{margin-top:6px;font-weight:700;color:var(--good)}
+.note{color:var(--mute);font-size:15px}
+.done{display:none;margin:26px 0;padding:18px;border-radius:14px;background:var(--acc2);text-align:center;font-family:var(--fh);font-weight:800;font-size:22px}
+
+.wbtn{font:inherit;font-size:15px;font-weight:700;border:0;background:var(--acc);color:#fff;border-radius:8px;padding:2px 14px;cursor:pointer}
+
+#inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
+#ink{display:block}
+#penBar{position:fixed;top:auto;bottom:64px;left:50%;transform:translateX(-50%);z-index:25;background:var(--paper);border:2px solid #DCE7F3;border-radius:16px;padding:5px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:96vw;width:max-content;box-shadow:0 10px 24px -12px rgba(20,30,60,.45)}
+#penBar button{min-height:40px;min-width:40px;padding:4px 7px;font-size:14px}
+#penBar .sw{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6e6}
+#penBar [aria-pressed=true]{outline:3px solid var(--line);outline-offset:1px}
+#penGrip{cursor:move;touch-action:none;user-select:none;text-align:center;font:700 13px 'Tajawal',sans-serif;color:var(--muted);background:var(--soft);border-radius:10px;padding:9px 8px;min-height:40px}
+#penBar.moved{inset:auto;transform:none}
+#penBar .grp{display:flex;gap:4px}
+@media(max-width:600px){#penBar{top:auto;bottom:64px}}
+#wb{position:fixed;top:8px;bottom:72px;left:8px;width:min(560px,46vw);z-index:24;background:#fff;border:2px solid #CFDDEE;border-radius:16px;box-shadow:0 16px 34px -14px rgba(20,30,60,.45);display:flex;flex-direction:column;overflow:hidden}
+#wb[hidden]{display:none!important}
+#wb.right{left:auto;right:8px}#wb.big{left:8px;right:8px;width:auto}
+.wbBar{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--soft);border-bottom:2px solid #DCE7F3;align-items:center}
+.wbBar button{min-height:38px;min-width:38px;padding:2px 9px;font-size:14px}
+.wbBar .sw{width:32px;height:32px;min-width:32px;min-height:32px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px #CFDDEE}
+.wbBar .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.wbBar .sep{width:1px;align-self:stretch;background:#DCE7F3;margin:0 2px}.wbBar .pgN{font-weight:800;min-width:44px;text-align:center}
+#wbCv{flex:1;width:100%;min-height:0;touch-action:none;display:block;cursor:crosshair}
+body.wbL{padding-left:calc(min(560px,46vw) + 14px)}body.wbR{padding-right:calc(min(560px,46vw) + 14px)}
+@media(max-width:700px){#wb{width:auto;right:8px}body.wbL,body.wbR{padding:0}}
+#wb.free{right:auto;bottom:auto}
+#wb.big{left:8px!important;right:8px!important;top:8px!important;bottom:72px!important;width:auto!important;height:auto!important}
+.wbGrip{cursor:move;touch-action:none;background:#fff!important;font-weight:800}
+.wbRs{position:absolute;right:2px;bottom:0;width:30px;height:30px;display:grid;place-items:center;color:#8A9BB3;font-size:18px;cursor:nwse-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+#wb{position:fixed}
+#wb .wbBar button{touch-action:manipulation}
+.dock{position:fixed;bottom:12px;inset-inline-start:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:20;pointer-events:none}.dock button{pointer-events:auto;font:700 16px var(--fb);background:var(--acc);color:#fff;border:0;border-radius:999px;box-shadow:0 8px 20px -8px rgba(20,30,60,.5);padding:8px 20px;cursor:pointer}
+:root{--paper:#fffefb;--soft:#e6f0f2;--muted:#6a7886}
+#penBar button,.wbBar button{font:inherit;font-size:14px;line-height:1.5;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;cursor:pointer}
+#penBar button[aria-pressed=true],.wbBar button[aria-pressed=true]:not(.sw){background:var(--acc2);border-color:var(--acc)}
+.wrap{padding-bottom:90px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(94vw,460px);width:100%;box-shadow:0 30px 60px -20px rgba(20,30,60,.5);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(20,30,60,.35)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:12px}
+.dlg header{display:flex;justify-content:space-between;align-items:center}
+.x{min-width:44px;font-size:20px}
+.screen{background:#F3F7FC;border-radius:14px;padding:10px 14px;text-align:left;direction:ltr;min-height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+.screen .cxl,.screen .rs{unicode-bidi:bidi-override;direction:ltr}
+.screen .cxl{font:600 17px 'Cairo',sans-serif;color:var(--muted);min-height:24px;word-break:break-all;margin:0;display:block}
+.screen .rs{font:800 34px 'Cairo',sans-serif;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.keys button{font:800 22px 'Cairo',sans-serif;min-height:56px}
+.keys .op{background:#DCEBF8;border-color:#DCEBF8}.keys .eqk{background:var(--trans);border-color:var(--trans);color:#fff}
+.keys .clr{background:#FFE7D6;border-color:#FFE7D6;color:#9A3F12}
+#calc{position:fixed;margin:0;inset:auto;width:300px;max-width:92vw;z-index:30;border:2px solid #DCE7F3}
+#calc .dlg{padding:12px;gap:8px}
+#calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px 'Tajawal',sans-serif;color:var(--muted)}
+#calc .keys{gap:6px}#calc .keys button{min-height:46px;font-size:20px}
+#calc .screen{min-height:70px}#calc .rs{font-size:28px}
+.qbar span.hi{background:#FDECEA;color:var(--bad);font-weight:700}
+.qz{border-top:2px dashed #DCE7F3;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.qz>button[aria-pressed=true]{background:#FFE7D6;border-color:#F2A65A}
+.wheelBox{position:relative;width:100%;max-width:340px;margin:0 auto}
+.wheelBox svg{width:100%;height:auto;display:block}
+#wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
+.pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--trans);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.winner{font:800 26px 'Cairo',sans-serif;text-align:center;min-height:40px;color:var(--trans)}
+textarea{font:16px/1.6 'Tajawal',sans-serif;width:100%;min-height:110px;border:2px solid #DCE7F3;border-radius:12px;padding:8px 10px;resize:vertical}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+@media(prefers-reduced-motion:reduce){#wheelG{transition-duration:.01s}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.idea{color:var(--muted)}
+dialog button{font:700 16px var(--fb);min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+dialog button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+dialog .x{min-width:44px;font-size:20px}
+dialog{--soft:#e6f0f2;--paper:#fffefb;--trans:#3f7f93;--muted:#6a7886}
+.dock{pointer-events:none}
+#wheel{position:fixed;margin:0;inset:auto;width:min(340px,92vw);max-width:92vw;z-index:30;border:2px solid var(--line)}
+#wheel .dlg{padding:10px;gap:6px}
+#wheel header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px}
+#wheel header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px var(--fb);color:var(--muted)}
+#wheel .wheelBox{max-width:240px}#wheel .winner{font-size:22px;min-height:34px}
+#wheel textarea{min-height:90px}
+dialog h3{margin:0;font:800 18px var(--fh)}
+#calc header h3::after,#wheel header h3::after{font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>مسائل النسبة المئوية من واقع الحياة</h1>
+<p class="sub">الفصل الرابع، الصف الثاني المتوسط. القلم شغّال دائمًا على الصفحة، والسبورة من زر «السبورة» أسفل الشاشة. اكتبي حلّك ثم اكتبي الناتج واضغطي «تحقق».</p>
+</header>
+<div class="bar">
+<div class="stats">
+<span class="pill">صحيحة <b id="sc">٠</b> من <b id="tot">٠</b></span>
+<div class="prog" aria-hidden="true"><i id="pg"></i></div>
+<button class="reset" id="rs" type="button">إعادة البدء</button>
+</div>
+<div class="tabs" id="tabs" role="tablist" aria-label="الدروس"></div>
+</div>
+<main id="list"></main>
+<div class="done" id="done"></div>
+</div>
+<div id="wb" hidden aria-label="السبورة">
+<div class="wbBar">
+<button type="button" class="wbGrip" data-nopen aria-label="اسحبي لتحريك السبورة">⠿ تحريك</button>
+<button type="button" data-t="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-t="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-t="er" aria-pressed="false">ممحاة</button>
+<span class="sep"></span>
+<button type="button" class="sw" data-c="#1E2B45" aria-label="أسود" aria-pressed="true" style="background:#1E2B45"></button><button type="button" class="sw" data-c="#2F6FB3" aria-label="أزرق" aria-pressed="false" style="background:#2F6FB3"></button><button type="button" class="sw" data-c="#E2574C" aria-label="أحمر" aria-pressed="false" style="background:#E2574C"></button><button type="button" class="sw" data-c="#1F9D6B" aria-label="أخضر" aria-pressed="false" style="background:#1F9D6B"></button>
+<button type="button" data-w="3" aria-pressed="true" aria-label="خط رفيع">رفيع</button><button type="button" data-w="6" aria-pressed="false" aria-label="خط عريض">عريض</button>
+<span class="sep"></span>
+<button type="button" data-a="undo">تراجع</button><button type="button" data-a="clear">مسح الصفحة</button>
+<span class="sep"></span>
+<button type="button" data-bg="grid" aria-pressed="true">مربعات</button><button type="button" data-bg="lines" aria-pressed="false">سطور</button><button type="button" data-bg="plain" aria-pressed="false">بيضاء</button>
+<span class="sep"></span>
+<button type="button" data-a="prev" aria-label="الصفحة السابقة">→</button><span id="wbPg" class="pgN">١ / ١</span><button type="button" data-a="next" aria-label="الصفحة التالية">←</button><button type="button" data-a="new">+ صفحة</button>
+<span class="sep"></span>
+<button type="button" data-a="side" aria-label="نقل السبورة للجهة الأخرى">⇄</button><button type="button" data-a="big">تكبير</button><button type="button" data-a="close" aria-label="إغلاق السبورة">✕</button>
+</div>
+<canvas id="wbCv"></canvas>
+<div class="wbRs" aria-label="اسحبي لتغيير حجم السبورة">◢</div>
+</div>
+<div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
+
+<div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
+<div id="penGrip" title="اسحبي لتحريك الأدوات">⠿</div>
+<button type="button" id="penMode" aria-pressed="false" title="قلم الآيباد والماوس يكتبان دائمًا. «الإصبع يكتب»: إصبع واحد يكتب وإصبعان يحرّكان الصفحة">✋ الإصبع يتحكّم</button>
+<div class="grp"><button type="button" data-pc="#E2574C" aria-pressed="true" aria-label="أحمر"><span class="sw" style="background:#E2574C"></span></button><button type="button" data-pc="#1F6FB8" aria-pressed="false" aria-label="أزرق"><span class="sw" style="background:#1F6FB8"></span></button>
+<button type="button" data-pc="#1E8A5A" aria-pressed="false" aria-label="أخضر"><span class="sw" style="background:#1E8A5A"></span></button><button type="button" data-pc="#1E2B45" aria-pressed="false" aria-label="أسود"><span class="sw" style="background:#1E2B45"></span></button></div>
+<div class="grp"><button type="button" data-pw="3" aria-pressed="true">رفيع</button><button type="button" data-pw="7" aria-pressed="false">عريض</button></div>
+<div class="grp"><button type="button" data-pt="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-pt="er" aria-pressed="false">ممحاة</button></div>
+<div class="grp"><button type="button" id="penUndo">تراجع</button><button type="button" data-pt="hl" aria-pressed="false">تظليل</button></div>
+<div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
+<div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
+</div>
+<div class="dock"><button type="button" id="openPen">القلم</button><button type="button" id="openWB" aria-pressed="false">السبورة</button><button type="button" id="openCalc">الحاسبة</button><button type="button" id="openWheel">عجلة الأسماء</button></div>
+<dialog id="calc"><div class="dlg">
+<header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
+<div class="keys" id="keys">
+<button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
+<button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
+<button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
+<button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
+<button type="button" data-k="0">٠</button><button type="button" data-k=".">.</button><button type="button" data-k="180" style="font-size:17px">١٨٠</button><button type="button" class="eqk" data-k="=">=</button>
+</div></div></dialog>
+<dialog id="wheel"><div class="dlg">
+<header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#1E2B45" stroke-width="3"/></svg></div>
+<p class="winner" id="winner" aria-live="polite"></p>
+<div class="row" style="justify-content:center"><button type="button" class="main" id="spin">لفّي العجلة</button><label class="row" style="gap:6px;font-size:15px"><input type="checkbox" id="rmPick"> احذفي الاسم بعد اختياره</label></div>
+<details id="namesBox"><summary>أسماء الطالبات</summary><p class="idea" style="margin:4px 0 6px">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" id="saveNames">حفظ الأسماء</button><button type="button" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
+</div></dialog>
+<script>
+const LN={1:['٤-١','إيجاد النسب المئوية ذهنيًّا'],2:['٤-٢','النسبة المئوية والتقدير'],3:['٤-٣','استراتيجية حل المسألة'],4:['٤-٤','الجبر: المعادلة المئوية'],5:['٤-٥','التغير المئوي']};
+const AD='٠١٢٣٤٥٦٧٨٩';
+function ar(s){return String(s).replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AD[d])}
+function T(s){
+  s=s.replace(/\{\{([^|}]+)\|([^}]+)\}\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+  s=s.replace(/\[\[([^\]]+)\]\]/g,'<bdi dir="ltr">٪$1</bdi>');
+  return ar(s);
+}
+function tbl(h,rows){return '<table><tr>'+h.map(x=>'<th>'+T(x)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+T(x)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function pie(){
+  const sl=[[30,'أقل من 15 سنة','#7a6ff0'],[60,'من 15 إلى 50 سنة','#e8923a'],[10,'فوق 50 سنة','#6bb35a']];
+  let a=-Math.PI/2,p='',lg='';const cx=90,cy=90,r=80;
+  sl.forEach(([v,n,c],i)=>{const b=a+v/100*2*Math.PI;const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b);
+    p+=`<path d="M${cx} ${cy}L${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${v>50?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+    const m=(a+b)/2;p+=`<text x="${(cx+r*.6*Math.cos(m)).toFixed(1)}" y="${(cy+r*.6*Math.sin(m)+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tajawal,sans-serif">${ar(v)}٪</text>`;
+    lg+=`<rect x="196" y="${30+i*30}" width="16" height="16" rx="3" fill="${c}"/><text x="190" y="${43+i*30}" text-anchor="end" font-size="15" fill="currentColor" font-family="Tajawal,sans-serif">${n}</text>`;a=b});
+  return `<svg viewBox="0 0 330 180" width="330" role="img" aria-label="توزيع أعمار سكان القرية">${p}${lg}</svg>`.replace('<svg viewBox','<svg style="direction:ltr" viewBox').replace(/x="196"/g,'x="300"').replace(/x="190"/g,'x="292"')}
+function bars(){
+  const d=[['المصنع أ',2667,4149],['المصنع ب',3409,5391],['المصنع ج',4967,8358]];const k=.032;let s='';
+  d.forEach(([n,a,b],i)=>{const y=14+i*70;
+    s+=`<text x="96" y="${y+30}" text-anchor="end" font-size="14" fill="currentColor" font-family="Tajawal,sans-serif">${n}</text>`;
+    s+=`<rect x="104" y="${y+4}" width="${(a*k).toFixed(1)}" height="22" fill="#e0453a"/><text x="${(108+a*k).toFixed(1)}" y="${y+21}" font-size="13" fill="currentColor" font-family="Tajawal,sans-serif">${ar(a)}</text>`;
+    s+=`<rect x="104" y="${y+30}" width="${(b*k).toFixed(1)}" height="22" fill="#f2b632"/><text x="${(108+b*k).toFixed(1)}" y="${y+47}" font-size="13" fill="currentColor" font-family="Tajawal,sans-serif">${ar(b)}</text>`});
+  s+=`<line x1="104" y1="8" x2="104" y2="222" stroke="currentColor"/><rect x="330" y="150" width="14" height="14" fill="#e0453a"/><text x="326" y="162" text-anchor="end" font-size="13" fill="currentColor" font-family="Tajawal,sans-serif">الكمية المبيعة</text><rect x="330" y="176" width="14" height="14" fill="#f2b632"/><text x="326" y="188" text-anchor="end" font-size="13" fill="currentColor" font-family="Tajawal,sans-serif">الكمية المنتجة</text>`;
+  return `<svg style="direction:ltr" viewBox="0 0 440 232" width="440" role="img" aria-label="صناعة البلاط">${s}</svg>`}
+const SRC={tk:'تأكد',tr:'تدرب وحل المسائل',hi:'مهارات التفكير العليا',ex:'تدريب على الاختبار',mx:'مسائل متنوعة'};
+const I=[];
+function add(o){o.id=I.length;I.push(o)}
+function num(l,s,n,pg,q,ans,unit,steps,o={}){add(Object.assign({l,s,n,pg,t:'num',q,ans,unit,steps},o))}
+function mc(l,s,n,pg,q,opts,c,steps,o={}){add(Object.assign({l,s,n,pg,t:'mc',q,opts,c,steps},o))}
+function pc(l,s,n,pg,q,orig,nw,o={}){add(Object.assign({l,s,n,pg,t:'pc',q,orig,nw},o))}
+/* ٤-١ */
+num(1,'tk',7,152,'<b class="t">كتب:</b> يحصل مؤلف على [[25]] من إجمالي مبيعات كتابه. إذا كان المبلغ الإجمالي للمبيعات 168000 ريال، فما المبلغ الذي يحصل عليه؟',42000,'ريال',['[[25]] = 0.25 = {{1|4}}','الجزء = النسبة × الكل','0.25 × 168000 = 42000 ريال']);
+num(1,'tr',17,152,'<b class="t">زكاة:</b> إذا كانت النسبة المئوية للزكاة المستحقة على المال هي [[2.5]]، فما مقدار الزكاة التي يدفعها شخص عن مبلغ 120000 ريال مضى عليه حول كامل؟',3000,'ريال',['[[1]] من 120000 = 1200','[[2.5]] = 2.5 × 1200 = 3000 ريال']);
+num(1,'tr',18,152,'<b class="t">سفر:</b> إذا كان [[10]] من رحلات السياحة في أحد البلدان تتضمن زيارة متحف، وكان عدد الرحلات جميعها 920 رحلة، فما عدد الرحلات التي تتضمن زيارة متحف؟',92,'رحلة',['لإيجاد [[10]] من عدد نقسمه على 10','920 ÷ 10 = 92 رحلة']);
+num(1,'tr',21,152,'<b class="t">قياس:</b> يعتبر نهر الأمازون ثاني أطول نهر في العالم، ويبلغ طوله 4000 ميل تقريبًا. إذا كان أطول نهر في العالم هو النيل، ويعادل طوله [[104]] من طول الأمازون، فما طول نهر النيل؟',4160,'ميل',['[[104]] = 1.04','1.04 × 4000 = 4160 ميلًا']);
+num(1,'tr',22,152,'<b class="t">سكان:</b> يعيش في إحدى القرى 10000 نسمة، مُثّل توزيع أعمارهم بالقطاعات الدائرية في الشكل. كم عدد سكان القرية الذين لا تزيد أعمارهم عن 50 سنة؟',9000,'نسمة',['الذين لا تزيد أعمارهم عن 50 سنة: [[30]] + [[60]] = [[90]]','0.9 × 10000 = 9000 نسمة'],{fig:pie()});
+num(1,'tr',23,152,'<b class="t">سكان:</b> كم عدد سكان القرية الذين تقل أعمارهم عن 15 سنة؟',3000,'نسمة',['[[30]] من 10000','0.3 × 10000 = 3000 نسمة'],{fig:pie()});
+mc(1,'ex',28,153,'<b class="t">سفر:</b> سافر الأصدقاء أحمد وسعد وعبدالرحمن في رحلة عمرة بالسيارة من الدمام إلى مكة المكرمة، مسافة الرحلة 1266 كيلو مترًا. قاد أحمد [[40]] من المسافة، وقاد سعد {{1|3}} المسافة، وقاد عبدالرحمن الجزء المتبقي. ما أطول مسافة قادها أحدهم؟',['337.6 كلم','422 كلم','506.4 كلم','759.6 كلم'],2,['أحمد: 0.4 × 1266 = 506.4 كلم','سعد: 1266 ÷ 3 = 422 كلم','عبدالرحمن: 1266 − 506.4 − 422 = 337.6 كلم','أطول مسافة قادها أحمد: 506.4 كلم']);
+mc(1,'ex',29,153,'<b class="t">تسوّق:</b> زارت الهنوف متجرًا واشترت الأصناف في القائمة. كم ريالًا ستوفر الهنوف إذا جرى تخفيض [[20]] على السعر الأصلي لكل صنف منها؟',['104 ريالات','72 ريالًا','48 ريالًا','26 ريالًا'],3,['مجموع الأسعار: 25 + 42 + 16 + 47 = 130 ريالًا','[[20]] = {{1|5}}','{{1|5}} × 130 = 26 ريالًا'],{fig:tbl(['الصنف','قميص','تنورة','ربطة شعر','حذاء'],[['السعر الأصلي (ريال)','25','42','16','47']])});
+/* ٤-٢ */
+num(2,'tk',5,156,'<b class="t">مدرسة:</b> بينت نتائج دراسة مسحية أن مادة الرياضيات هي المادة المفضلة لدى [[28]] من الطلاب تقريبًا. قدّري عدد الطلاب الذين يعتبرون الرياضيات مادتهم المفضلة في فصل مكوّن من 30 طالبًا.',9,'طلاب',['[[28]] ≈ [[30]] = {{3|10}}','{{3|10}} × 30 = 9 طلاب تقريبًا'],{range:[8,10],note:'تقدير: يُقبل أي جواب بين ٨ و١٠.'});
+num(2,'tr',18,156,'<b class="t">قياس:</b> يبلغ طول جسم بالبوصة [[39]] تقريبًا من طوله بالسنتمتر. قدّري طوله بالبوصة إذا كان طوله بالسنتمتر يساوي 50 سم.',20,'بوصة',['[[39]] ≈ [[40]] = 0.4','0.4 × 50 = 20 بوصة تقريبًا'],{range:[19,21],note:'تقدير: يُقبل أي جواب بين ١٩ و٢١.'});
+mc(2,'tr',19,156,'<b class="t">تحليل جدول:</b> قدّري النسبة المئوية لعدد المواطنين في كل فئة عمرية بالنسبة إلى الإجمالي، ثم حددي الفئة الأعلى من حيث النسبة.',['الفئة 5 – 9 سنوات','الفئة 10 – 14 سنة','الفئة 15 – 19 سنة'],2,['5 – 9: 2124889 ÷ 2835657 ≈ [[75]]','10 – 14: 1901515 ÷ 2483984 ≈ [[77]]','15 – 19: 1791351 ÷ 2265143 ≈ [[79]]','الفئة الأعلى نسبة هي 15 – 19'],{fig:tbl(['فئات العمر','المواطنون','إجمالي السكان'],[['5 – 9','2124889','2835657'],['10 – 14','1901515','2483984'],['15 – 19','1791351','2265143']])+'<div class="note">المصدر: الهيئة العامة للإحصاء (1437هـ)</div>'});
+mc(2,'ex',28,157,'<b class="t">تحميل:</b> بدأ فارس تحميل ملف حجمه 19.6 ميجابايت من الإنترنت، والشاشة تشير إلى أنه تم تحميل [[15]] من الملف، وقد قدّر فارس الجزء الذي تم تحميله بـ 3 ميجابايت. أيّ العبارات الآتية تبين الطريقة التي استعملها فارس في تقدير الجزء الذي تم تحميله؟',['[[15]] من 19.6 ≈ [[15]] من 15','[[15]] من 19.6 ≈ [[10]] من 20','[[15]] من 19.6 ≈ [[20]] من 20','[[15]] من 19.6 ≈ [[15]] من 20'],3,['تقريب 19.6 إلى 20 يعطي عددًا متناغمًا مع [[15]]','[[15]] من 20 = 3','إذن العبارة الصحيحة هي: [[15]] من 19.6 ≈ [[15]] من 20']);
+mc(2,'ex',29,157,'<b class="t">مسابقة:</b> شارك 325 طالبًا في سباق جري، ووصل منهم 150 طالبًا فقط إلى خط النهاية. قدّري النسبة المئوية للطلاب الذين وصلوا إلى خط النهاية.',['[[40]]','[[45]]','[[55]]','[[60]]'],1,['325 ≈ 330 و 150 ≈ 150','{{150|330}} = {{5|11}} ≈ {{9|20}}','{{9|20}} = [[45]]','التقدير الأقرب: [[45]]']);
+num(2,'ex',30,157,'<b class="t">فلك:</b> إذا كان معدّل درجة حرارة الأرض حوالي [[8]] من معدّل درجة حرارة كوكب الزهرة التي تبلغ 460°س، فقدّري معدّل درجة حرارة الأرض.',37,'°س',['[[8]] ≈ [[10]] أو قريب منها، و 460 ≈ 450','[[8]] × 450 = 36','التقدير: نحو 36 إلى 40 درجة'],{range:[33,46],note:'تقدير: يُقبل أي جواب بين ٣٣ و٤٦ (القيمة الدقيقة نحو ٣٦٫٨).'});
+/* ٤-٣ */
+mc(3,'mx',3,160,'<b class="t">نقود:</b> يرغب أيمن في شراء مجموعة من الكتب تكلفتها 129 ريالًا. إذا اشتراها في موسم التخفيضات بـ [[75]] من ثمنها الأصلي، فهل يكون ثمن الشراء 30 أم 60 أم 90 ريالًا تقريبًا؟',['30 ريالًا','60 ريالًا','90 ريالًا'],2,['[[75]] = {{3|4}} و 129 ≈ 120','{{3|4}} × 120 = 90 ريالًا','التحقق من المعقولية: [[75]] أكثر من النصف، و 90 أكبر من نصف 129. الإجابة 90 ريالًا']);
+mc(3,'mx',4,160,'<b class="t">ملابس:</b> مع عزام 350 ريالًا، ويريد أن يشتري مجموعة من الملابس. إذا كان سعر الثوب 154 ريالًا، وسعر الغترة 90 ريالًا، فهل يكفي المبلغ الذي يتبقى معه لشراء حذاء بمبلغ 126 ريالًا؟',['نعم، يكفي','لا، لا يكفي'],1,['ما أنفقه: 154 + 90 = 244 ريالًا','المتبقي: 350 − 244 = 106 ريالات','106 أقل من 126، فلا يكفي المبلغ']);
+mc(3,'mx',5,160,'<b class="t">أعمال:</b> يتقاضى بدر مبلغ 30 ريالًا عن كل ساعة عمل. إذا خطط لادّخار مبلغ لشراء هاتف ثمنه 1160 ريالًا، فهل تكفي 20 أو 30 أو 40 ساعة عمل؟',['20 ساعة','30 ساعة','40 ساعة'],2,['20 ساعة: 20 × 30 = 600 ريال وهو غير كافٍ','30 ساعة: 30 × 30 = 900 ريال وهو غير كافٍ','40 ساعة: 40 × 30 = 1200 ريال وهو كافٍ','الجواب: 40 ساعة']);
+num(3,'mx',8,160,'<b class="t">حفل:</b> يخطط حسين للاحتفال بمناسبة اجتماعية أسرية، وقد كلّفه استئجار المكان {{1|4}} المبلغ الذي معه، وكلّفه التجهيز {{1|2}} ما تبقى من المبلغ، وبقي معه 750 ريالًا. ما المبلغ الذي كان معه؟',2000,'ريال',['ليكن المبلغ م','بعد استئجار المكان يتبقى {{3|4}} م','التجهيز كلّف {{1|2}} المتبقي، فيبقى {{1|2}} × {{3|4}} م = {{3|8}} م','{{3|8}} م = 750','م = 750 ÷ {{3|8}} = 2000 ريال','التحقق: المكان 500، يتبقى 1500، التجهيز 750، يبقى 750 ✓']);
+num(3,'mx',9,160,'<b class="t">سكّان:</b> يعيش [[6.75]] تقريبًا من مواطني المملكة العربية السعودية في منطقة المدينة المنورة. إذا كان عدد المواطنين في المملكة في عام 1437هـ هو 20000000 نسمة تقريبًا، فما العدد التقريبي للمواطنين في منطقة المدينة المنورة؟',1350000,'نسمة',['[[6.75]] = 0.0675','0.0675 × 20000000 = 1350000 نسمة']);
+mc(3,'mx',10,160,'<b class="t">رياضة:</b> في دراسة مسحية أجاب [[44]] من الطلاب أنهم يمارسون الرياضة. إذا كان عدد الطلاب الذين تم سؤالهم 1532 طالبًا، فأي العددين الآتيين تقدير أقرب لعدد الطلاب الذين يمارسون الرياضة؟',['600 طالب','715 طالبًا'],1,['[[44]] ≈ [[45]] و 1532 ≈ 1500','0.45 × 1500 = 675','الفرق بين 675 و 715 هو 40، وبينه وبين 600 هو 75','إذن 715 هو الأقرب (القيمة الدقيقة نحو 674)']);
+num(3,'mx',11,160,'<b class="t">سيارات:</b> يبين الجدول الألوان الخمسة الشائعة لإحدى السيارات. إذا تم إنتاج 1500 سيارة من هذا النوع في شهر، فما عدد السيارات غير البيضاء فيها؟',1110,'سيارة',['نسبة غير البيضاء: 100 − 26 = [[74]]','0.74 × 1500 = 1110 سيارة'],{fig:tbl(['اللون','أبيض','فضي','رمادي','أسود','أحمر','غير ذلك'],[['النسبة','[[26]]','[[16]]','[[13]]','[[13]]','[[11]]','[[21]]']])});
+/* ٤-٤ */
+num(4,'tk',4,165,'<b class="t">ربح:</b> اشترى تاجر جهازًا كهربائيًّا بمبلغ 5300 ريال، وباعه بربح [[40]]. بكم باعه؟',7420,'ريال',['الربح = 0.40 × 5300 = 2120 ريال','سعر البيع = 5300 + 2120 = 7420 ريالًا','أو مباشرة: [[140]] × 5300 = 7420']);
+num(4,'tr',11,165,'<b class="t">ملابس:</b> يشتري تاجر المعطف بمبلغ 260 ريالًا، ويبيعه بربح [[7.5]]. بكم يبيعه؟',279.5,'ريال',['الربح = 0.075 × 260 = 19.5 ريال','سعر البيع = 260 + 19.5 = 279.5 ريالًا']);
+num(4,'tr',12,165,'<b class="t">وقود:</b> تقطع سيارة مسافة 18 كيلومترًا لكل لتر واحد من البنزين، فإذا كانت الإطارات غير ممتلئة جيدًا، فإنها تقطع مسافة أقل بـ [[15]] لكل لتر. ما عدد الكيلومترات التي تقطعها السيارة بلتر واحد عندما تكون الإطارات غير ممتلئة جيدًا؟',15.3,'كلم',['تقطع أقل بـ [[15]]، أي تقطع [[85]] من 18','0.85 × 18 = 15.3 كيلومترًا']);
+num(4,'tr',13,165,'<b class="t">غسّالة:</b> اشترى طارق غسّالة في عرض للتنزيلات بمبلغ 1380 ريالًا، بخصم نسبته [[8]]. أوجدي ثمن الغسّالة قبل الخصم.',1500,'ريال',['يدفع [[92]] من الثمن الأصلي: 100 − 8 = 92','0.92 × ث = 1380','ث = 1380 ÷ 0.92 = 1500 ريال']);
+num(4,'tr',14,165,'<b class="t">حوادث السيارات:</b> إذا كانت نسبة [[30]] من حوادث السيارات تقع بسبب تعاطي الكحول، وكان هناك 34000 حالة وفاة بسبب حوادث السيارات في عام واحد، فكم عدد الوفيات التي يمكن أن تُعزى إلى تأثير الكحول على قيادة السيارة؟',10200,'حالة وفاة',['0.30 × 34000 = 10200 حالة وفاة']);
+mc(4,'tr',15,165,'<b class="t">بلاط:</b> أي المصانع حقق أكبر نسبة مئوية من المبيعات من الكمية المنتجة خلال شهر؟',['المصنع أ','المصنع ب','المصنع ج'],0,['النسبة = الكمية المبيعة ÷ الكمية المنتجة','المصنع أ: 2667 ÷ 4149 ≈ [[64]]','المصنع ب: 3409 ÷ 5391 ≈ [[63]]','المصنع ج: 4967 ÷ 8358 ≈ [[59]]','أكبر نسبة للمصنع أ'],{fig:bars()});
+mc(4,'hi',19,166,'<b class="t">تحدٍّ:</b> ادّخر ياسر مبلغًا من المال لشراء حذاء جديد، فوجد أن سعره قد ارتفع بنسبة [[20]] فلم يشتره. وبعد شهر عرض المتجر خصمًا عليه بنسبة [[20]]، فاشتراه ياسر ظنًّا منه أن تكلفته بعد الخصم أقل من ثمنه الأصلي. هل ظنه صحيح؟',['نعم، ظنه صحيح','لا، ظنه غير صحيح'],0,['نفرض أن السعر الأصلي 100 ريال','بعد الارتفاع: 100 + 20 = 120 ريالًا','الخصم: [[20]] من 120 = 24 ريالًا','بعد الخصم: 120 − 24 = 96 ريالًا','96 أقل من 100، فظنه صحيح (السعر النهائي [[96]] من الأصلي)']);
+mc(4,'ex',21,166,'<b class="t">عمولة:</b> يتقاضى سعيد [[7]] عمولة على مبيعاته الشهرية. إذا باع بمبلغ 129900 ريال في الشهر، فكم تكون العمولة التي يتقاضاها؟',['909 ريالات','9093 ريالًا','9293 ريالًا','90930 ريالًا'],1,['[[7]] = 0.07','0.07 × 129900 = 9093 ريالًا']);
+mc(4,'ex',22,166,'<b class="t">أسمدة:</b> باعت شركة 1400 طن من الأسمدة عام 1437هـ، وباعت في عام 1438هـ كمية من السماد تزيد [[10]] على ما باعته في عام 1437هـ. فكم طنًّا باعت الشركة عام 1438هـ؟',['140 طنًّا','1260 طنًّا','1410 أطنان','1540 طنًّا'],3,['الزيادة = 0.10 × 1400 = 140 طنًّا','1400 + 140 = 1540 طنًّا']);
+/* ٤-٥ */
+pc(5,'tk',1,170,'الثمن الأصلي لسلعة = 40 ريالًا، والثمن الجديد = 32 ريالًا. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',40,32);
+pc(5,'tk',2,170,'العدد الأصلي = 25 قرصًا، والعدد الجديد = 32 قرصًا. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',25,32);
+pc(5,'tk',3,170,'المسافة الأصلية = 325 ميلًا، والمسافة الجديدة = 400 ميل. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',325,400);
+num(5,'tk',4,170,'<b class="t">كتاب:</b> أوجدي ثمن بيع كتاب ثمن شرائه 60 ريالًا إذا بيع بربح [[35]].',81,'ريال',['الربح = 0.35 × 60 = 21 ريالًا','ثمن البيع = 60 + 21 = 81 ريالًا']);
+num(5,'tk',5,170,'<b class="t">حذاء:</b> أوجدي ثمن بيع حذاء ثمن شرائه 87 ريالًا إذا بيع بربح [[33]].',115.71,'ريال',['الربح = 0.33 × 87 = 28.71 ريالًا','ثمن البيع = 87 + 28.71 = 115.71 ريالًا'],{tol:.01});
+num(5,'tk',9,170,'<b class="t">دراجات:</b> أوجدي ثمن بيع دراجة سعرها الأصلي 490 ريالًا بعد خصم [[40]] من ثمنها.',294,'ريال',['الخصم = 0.40 × 490 = 196 ريالًا','ثمن البيع = 490 − 196 = 294 ريالًا','أو مباشرة: [[60]] × 490 = 294']);
+pc(5,'tr',7,171,'الأصلي: 6 تذاكر، والجديد: 9 تذاكر. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',6,9);
+pc(5,'tr',8,171,'الأصلي: 27 ضيفًا، والجديد: 39 ضيفًا. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',27,39);
+pc(5,'tr',9,171,'الأصلي: 80 ريالًا، والجديد: 64 ريالًا. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',80,64);
+pc(5,'tr',10,171,'الأصلي: 560 ريالًا، والجديد: 420 ريالًا. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',560,420);
+pc(5,'tr',11,171,'درجة الحرارة الأصلية: 68°ف، والجديدة: 51°ف. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',68,51);
+pc(5,'tr',12,171,'الأصلي: 150 رسالة إلكترونية، والجديد: 98 رسالة. أوجدي التغير المئوي مقرّبًا إلى أقرب عُشر إذا لزم، وبيّني هل هو زيادة أم نقصان.',150,98);
+pc(5,'tr',13,171,'<b class="t">تلفاز:</b> شاهد 17.8 مليون مشاهد أحد البرامج الثقافية في التلفاز يوم الثلاثاء، وشاهد البرنامج نفسه 16.6 مليون مشاهد يوم الأربعاء. أوجدي النقصان المئوي في عدد المشاهدين بين يومي الثلاثاء والأربعاء (قرّبي إلى أقرب عُشر).',17.8,16.6,{nodir:true});
+num(5,'tr',14,171,'<b class="t">غسّالة:</b> أوجدي ثمن البيع إذا كان ثمن الشراء 700 ريال والربح [[30]].',910,'ريال',['الربح = 0.30 × 700 = 210 ريالات','ثمن البيع = 700 + 210 = 910 ريالات']);
+num(5,'tr',15,171,'<b class="t">حذاء:</b> أوجدي ثمن البيع إذا كان ثمن الشراء 120 ريالًا والربح [[20]].',144,'ريال',['الربح = 0.20 × 120 = 24 ريالًا','ثمن البيع = 120 + 24 = 144 ريالًا']);
+num(5,'tr',16,171,'<b class="t">ثوب:</b> أوجدي ثمن البيع إذا كان السعر الأصلي 75 ريالًا والخصم [[25]].',56.25,'ريال',['الخصم = 0.25 × 75 = 18.75 ريالًا','ثمن البيع = 75 − 18.75 = 56.25 ريالًا'],{tol:.01});
+num(5,'tr',17,171,'<b class="t">كرة:</b> أوجدي ثمن البيع إذا كان السعر الأصلي 19.50 ريالًا والخصم [[35]].',12.68,'ريال',['الخصم = 0.35 × 19.5 = 6.825 ريالًا','ثمن البيع = 19.5 − 6.825 = 12.675 ≈ 12.68 ريالًا'],{tol:.01});
+num(5,'tr',18,171,'<b class="t">إعلان:</b> تحوي علبة الحليب المخصصة للدعاية زيادة مجانية بنسبة [[30]] عمّا تحويه العلبة الأصلية. إذا كانت العلبة الجديدة تحتوي على 2.6 كيلوجرام من الحليب، فما عدد كيلوجرامات الحليب في العلبة الأصلية؟',2,'كجم',['العلبة الجديدة = [[130]] من الأصلية','1.3 × أ = 2.6','أ = 2.6 ÷ 1.3 = 2 كيلوجرام']);
+num(5,'tr',19,171,'<b class="t">ترفيه:</b> يحصل الصغار على خصم قدره [[20]] من السعر الأصلي لتذكرة دخول متنزه. إذا كان سعر تذكرة الصغير 8 ريالات، فما السعر الأصلي للتذكرة؟',10,'ريال',['الصغير يدفع [[80]] من السعر الأصلي','0.8 × س = 8','س = 8 ÷ 0.8 = 10 ريالات']);
+mc(5,'hi',20,171,'<b class="t">اكتشفي الخطأ:</b> ارتفع ثمن تذكرة حضور مباريات دوري المحترفين لكرة القدم من 20 ريالًا إلى 25 ريالًا. ما الزيادة المئوية في ثمن التذكرة؟ حلّ راشد وعمّار المسألة: كتب راشد التغير المئوي = {{5|25}} = 0.2 = [[20]]، وكتب عمّار التغير المئوي = {{5|20}} = 0.25 = [[25]]. أيّهما إجابته صحيحة؟',['راشد','عمّار'],1,['التغير المئوي = مقدار التغير ÷ الكمية الأصلية','الكمية الأصلية هي 20 وليست 25','5 ÷ 20 = 0.25 = [[25]]','إجابة عمّار هي الصحيحة']);
+mc(5,'ex',22,172,'<b class="t">تلفاز:</b> اشترت غادة تلفازًا ثمنه قبل التخفيض 1250 ريالًا. إذا كانت نسبة التخفيض [[30]]، فما قيمة التخفيض؟',['875 ريالًا','675 ريالًا','425 ريالًا','375 ريالًا'],3,['قيمة التخفيض = 0.30 × 1250 = 375 ريالًا','(ثمن التلفاز بعد التخفيض 1250 − 375 = 875 ريالًا)']);
+mc(5,'ex',23,172,'<b class="t">شحن:</b> استورد ثلاثة أصدقاء بضاعة سعرها الأصلي 17900 ريال على أن يتقاسموا تكلفتها بالتساوي. حصلوا على تخفيض قدره [[15]] من سعر البضاعة الأصلي، ودفعوا أجورًا للشحن [[7.5]] من سعر البضاعة بعد التخفيض. قدّري المبلغ الذي سيدفعه كل واحد من الأصدقاء الثلاثة.',['5100 ريال','5500 ريال','6000 ريال','6600 ريال'],1,['السعر بعد التخفيض: 0.85 × 17900 ≈ 15215 ريالًا','الشحن: 0.075 × 15215 ≈ 1141 ريالًا','المجموع ≈ 16356 ريالًا','لكل صديق: 16356 ÷ 3 ≈ 5452 ≈ 5500 ريال']);
+/* ===== state & UI ===== */
+const S={};let cur=0;
+const $=id=>document.getElementById(id);
+function parse(v){v=String(v).replace(/[٠-٩]/g,c=>AD.indexOf(c)).replace(/[٫،,]/g,'.').replace(/[٪%\s]/g,'').replace(/−/g,'-');return v===''||isNaN(v)?null:Number(v)}
+function fmt(n){return ar(Number.isInteger(n)?n:+n.toFixed(3))}
+function pcCalc(it){const d=it.nw-it.orig;return {dir:d>=0?'up':'down',val:Math.abs(d)/it.orig*100}}
+function stepsOf(it){
+  if(it.t==='pc'){const c=pcCalc(it);const r=Math.round(c.val*10)/10;const dd=Math.abs(it.nw-it.orig);
+    return ['مقدار التغير = '+fmt(Math.max(it.nw,it.orig))+' − '+fmt(Math.min(it.nw,it.orig))+' = '+fmt(+dd.toFixed(3)),'التغير المئوي = مقدار التغير ÷ الكمية الأصلية = '+fmt(+dd.toFixed(3))+' ÷ '+fmt(it.orig)+' ≈ '+fmt(r)+'٪',(c.dir==='up'?'الكمية الجديدة أكبر من الأصلية، فالتغير زيادة':'الكمية الجديدة أصغر من الأصلية، فالتغير نقصان')+' بنسبة '+fmt(r)+'٪'].map(x=>x.replace(/٪/,'٪'));}
+  return it.steps}
+function check(it){
+  const s=S[it.id]||(S[it.id]={});let ok=false;
+  if(it.t==='num'){const v=parse(s.val);if(v===null)return {empty:true};ok=it.range?(v>=it.range[0]&&v<=it.range[1]):Math.abs(v-it.ans)<=(it.tol||1e-6)}
+  else if(it.t==='mc'){if(s.sel==null)return {empty:true};ok=s.sel===it.c}
+  else{const v=parse(s.val);if(v===null||(!it.nodir&&!s.dir))return {empty:true};const c=pcCalc(it);ok=Math.abs(v-c.val)<=0.15&&(it.nodir||s.dir===c.dir)}
+  return {ok}}
+function render(){
+  const L=$('list');L.innerHTML='';let lastL=0;
+  I.forEach(it=>{if(cur&&it.l!==cur)return;
+    if(it.l!==lastL){lastL=it.l;const h=document.createElement('div');h.className='lh';h.innerHTML='الدرس '+LN[it.l][0]+'<span>'+LN[it.l][1]+'</span>';L.appendChild(h)}
+    const s=S[it.id]||{};const c=document.createElement('section');c.className='card'+(s.st==='ok'?' ok':s.st==='no'?' no':'');c.id='q'+it.id;
+    let h='<div class="meta"><span class="no-n">'+ar(I.filter(x=>x.l===it.l).indexOf(it)+1)+'</span><span class="src">'+SRC[it.s]+' · '+(it.s==='mx'?'مسألة ':'سؤال ')+ar(it.n)+' · ص '+ar(it.pg)+'</span></div>';
+    h+='<div class="q">'+T(it.q)+'</div>';if(it.fig)h+='<div class="fig">'+(it.fig.startsWith('<')?(it.fig.includes('<table')?it.fig.replace(/>([^<]+)</g,(m,x)=>'>'+T(x)+'<'):it.fig):'')+'</div>';
+    if(it.t==='mc'){h+='<div class="opts">'+it.opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+(s.sel===i)+'"><span class="l">'+['أ','ب','جـ','د'][i]+'</span><span>'+T(o)+'</span></button>').join('')+'</div>'}
+    else{h+='<div class="ans">';if(it.t==='pc'&&!it.nodir)h+='<div class="seg"><button type="button" class="opt" data-d="up" aria-pressed="'+(s.dir==='up')+'">زيادة</button><button type="button" class="opt" data-d="down" aria-pressed="'+(s.dir==='down')+'">نقصان</button></div>';
+      h+='<input type="text" inputmode="decimal" id="in'+it.id+'" aria-label="الإجابة" placeholder="الناتج" value="'+(s.val||'')+'" autocomplete="off"><span class="unit">'+(it.t==='pc'?'٪':it.unit||'')+'</span></div>'}
+    h+='<div class="ans" style="margin-top:10px"><button type="button" class="btn" data-a="chk">تحقق</button><button type="button" class="btn alt" data-a="sol">'+(s.show?'إخفاء الحل':'اعرضي الحل')+'</button></div>';
+    if(s.msg)h+='<div class="fb '+(s.st==='ok'?'ok':'no')+'" role="status">'+s.msg+'</div>';
+    if(s.show){const st=stepsOf(it);h+='<div class="sol"><h4>خطوات الحل</h4><ol>'+st.map(x=>'<li>'+T(x)+'</li>').join('')+'</ol>'+(it.t==='mc'?'<div class="fin">الإجابة الصحيحة: '+['أ','ب','جـ','د'][it.c]+') '+T(it.opts[it.c])+'</div>':it.t==='pc'?'<div class="fin">الإجابة: '+(it.nodir?'':(pcCalc(it).dir==='up'?'زيادة ':'نقصان '))+fmt(Math.round(pcCalc(it).val*10)/10)+'٪</div>':'<div class="fin">الناتج: '+fmt(it.ans)+' '+(it.unit||'')+'</div>')+(it.note?'<div class="note">'+it.note+'</div>':'')+'</div>'}
+    c.innerHTML=h;
+    c.querySelectorAll('.opt[data-i]').forEach(b=>b.onclick=()=>{(S[it.id]||(S[it.id]={})).sel=+b.dataset.i;render2(it.id)});
+    c.querySelectorAll('.opt[data-d]').forEach(b=>b.onclick=()=>{(S[it.id]||(S[it.id]={})).dir=b.dataset.d;keep(it.id);render2(it.id)});
+    const inp=c.querySelector('input');if(inp){inp.oninput=()=>{(S[it.id]||(S[it.id]={})).val=inp.value};inp.onkeydown=e=>{if(e.key==='Enter')doCheck(it)}}
+    c.querySelector('[data-a=chk]').onclick=()=>{keep(it.id);doCheck(it)};
+    c.querySelector('[data-a=sol]').onclick=()=>{keep(it.id);const t=S[it.id]||(S[it.id]={});t.show=!t.show;render2(it.id)};
+    L.appendChild(c)});
+  stats()}
+function keep(id){const i=$('in'+id);if(i)(S[id]||(S[id]={})).val=i.value}
+function render2(id){const y=window.scrollY;render();const el=$('q'+id);if(el){const inp=el.querySelector('input');}window.scrollTo(0,y)}
+function doCheck(it){const s=S[it.id]||(S[it.id]={});const r=check(it);
+  if(r.empty){s.msg='اكتبي إجابتك أو اختاريها أولًا ثم اضغطي «تحقق».';s.st='';}
+  else if(r.ok){s.st='ok';s.msg='إجابة صحيحة، أحسنتِ!';s.show=true}
+  else{s.st='no';s.msg='إجابتك غير صحيحة. حاولي مرة أخرى أو اعرضي الحل لتري الخطوات.'}
+  render2(it.id)}
+function stats(){const tot=I.length;const ok=I.filter(i=>S[i.id]&&S[i.id].st==='ok').length;$('sc').textContent=ar(ok);$('tot').textContent=ar(tot);$('pg').style.width=(ok/tot*100)+'%';
+  const d=$('done');if(ok===tot){d.style.display='block';d.textContent='أنهيتِ جميع المسائل: '+ar(ok)+' من '+ar(tot)+'. أحسنتِ!'}else d.style.display='none';
+  document.querySelectorAll('.tab').forEach(t=>{const l=+t.dataset.l;const arr=l?I.filter(i=>i.l===l):I;t.querySelector('small').textContent=ar(arr.filter(i=>S[i.id]&&S[i.id].st==='ok').length)+' / '+ar(arr.length)})}
+function tabs(){const T0=$('tabs');[[0,'الكل','جميع الدروس']].concat([1,2,3,4,5].map(l=>[l,'الدرس '+LN[l][0],LN[l][1]])).forEach(([l,a,b])=>{const t=document.createElement('button');t.type='button';t.className='tab';t.dataset.l=l;t.setAttribute('role','tab');t.setAttribute('aria-selected',l===0);t.innerHTML=a+'<small></small>';t.title=b;t.onclick=()=>{cur=l;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',+x.dataset.l===l));render();window.scrollTo(0,0)};T0.appendChild(t)})}
+$('rs').onclick=()=>{for(const k in S)delete S[k];render()};
+tabs();render();
+
+
+(function(){'use strict';
+const AR=ar,getTab=()=>cur;
+/* ===== القلم =====
+   - طبقة ملصقة على الصفحة (تتحرك معها بلا اهتزاز).
+   - قلم الآيباد والماوس يكتبان، والإصبع يحرّك الصفحة.
+   - الأزرار وخانات الإجابة والمؤشرات تعمل كالمعتاد والقلم شغّال (لا يُكتب فوقها).
+   - في وضع «الإصبع يكتب»: إصبع واحد يكتب، وإصبعان يحرّكان الصفحة.
+   - الرسم يعيد رسم الجزء المتغيّر فقط، فلا يثقل على الآيباد. */
+{const box=$('inkBox'),cv=$('ink'),bar=$('penBar'),ctx=cv.getContext('2d');const store={};
+ let on=false,color='#E2574C',wid=3,tool='pen',cur=null,key='',W=0,H=0,CH=0,dpr=1,fingerDraws=false,aid=null,pan=null,lastDraw=0;
+ const keyNow=()=>'t'+getTab(),strokes=()=>store[key]||(store[key]=[]);
+ const MAXPX=16e6;
+ function size(){const w=document.documentElement.clientWidth,ch=Math.max(document.body.offsetHeight,innerHeight);
+  if(w!==W||ch>H){W=w;H=Math.ceil((ch+600)/1200)*1200;dpr=Math.min(devicePixelRatio||1,Math.sqrt(MAXPX/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';full()}
+  if(ch!==CH){CH=ch;box.style.width=W+'px';box.style.height=CH+'px'}}
+ const bb=(p,w)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){if(q[0]<a)a=q[0];if(q[1]<b)b=q[1];if(q[0]>c)c=q[0];if(q[1]>d)d=q[1]}const m=w/2+3;return[a-m,b-m,c+m,d+m]};
+ const hit=(r,s)=>s.b&&!(s.b[2]<r[0]||s.b[0]>r[2]||s.b[3]<r[1]||s.b[1]>r[3]);
+ function line(st){const p=st.p;if(!p||!p.length)return;ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=st.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=st.a;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+  if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;ctx.quadraticCurveTo(p[k][0],p[k][1],mx,my)}if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);strokes().forEach(line);if(cur&&cur.p)line(cur)}
+ function part(r){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.beginPath();ctx.rect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.clip();ctx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+  strokes().forEach(s=>{if(hit(r,s))line(s)});if(cur&&cur.p)line(cur);ctx.restore()}
+ function check(){const k=keyNow();if(k!==key){key=k;cur=null;aid=null;full()}}
+ setInterval(()=>{check();size()},400);addEventListener('resize',size);
+ const pos=e=>[e.pageX,e.pageY];
+ function erase(x,y){const a=strokes();for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<18+a[j].w/2)){const s=a.splice(j,1)[0];part(s.b)}}
+ function start(e){check();const[x,y]=pos(e);if(tool==='er'){cur={er:1};erase(x,y);return}const w=tool==='hl'?22:wid;cur={c:color,w,a:tool==='hl'?.35:1,p:[[x,y]]};part(bb(cur.p,w))}
+ function move(e){if(!cur)return;let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];
+  if(cur.er){evs.forEach(ev=>{const[x,y]=pos(ev);erase(x,y)});return}
+  const n0=cur.p.length;evs.forEach(ev=>cur.p.push(pos(ev)));part(bb(cur.p.slice(Math.max(0,n0-3)),cur.w))}
+ function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
+ function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
+ /* ما لا يُكتب فوقه: الأزرار والخانات والمؤشرات والنوافذ */
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,.flip,dialog,.dock,#penBar,#calc,#wb'));
+ const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
+ document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
+ document.addEventListener('pointermove',e=>{if(aid===null||e.pointerId!==aid)return;e.preventDefault();move(e)},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(aid===null||e.pointerId!==aid)return;end()},true));
+ document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&!free(e.target)){e.preventDefault();e.stopPropagation()}},true);
+ /* اللمس: منع تحريك الصفحة أثناء الكتابة فقط، وإصبعان يحرّكان الصفحة */
+ const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+ const mid=T=>[(T[0].clientX+T[1].clientX)/2,(T[0].clientY+T[1].clientY)/2];
+ document.addEventListener('touchstart',e=>{if(!on||free(e.target))return;
+  if(fingerDraws&&e.touches.length>=2&&!stylus(e)){cancel();pan=mid(e.touches);e.preventDefault();return}
+  if(stylus(e)||fingerDraws)e.preventDefault()},{passive:false,capture:true});
+ document.addEventListener('touchmove',e=>{if(!on)return;
+  if(pan&&e.touches.length>=2){const m=mid(e.touches);scrollBy(pan[0]-m[0],pan[1]-m[1]);pan=m;e.preventDefault();return}
+  if(aid!==null||stylus(e))e.preventDefault()},{passive:false,capture:true});
+ ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
+ document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
+ function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'القلم';size()}
+ $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
+ $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;modeLabel()});modeLabel();
+ const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pt)pick(b.dataset.pt);
+  if(b.dataset.pc){color=b.dataset.pc;bar.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='er')pick('pen')}
+  if(b.dataset.pw){wid=+b.dataset.pw;bar.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool!=='pen')pick('pen')}});
+ const undo=()=>{const s=strokes().pop();if(s)part(s.b)};
+ $('penUndo').addEventListener('click',undo);
+ $('penClear').addEventListener('click',()=>{store[key]=[];full()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){e.preventDefault();scrollBy({top:+b.dataset.sc*innerHeight*.6,behavior:'smooth'})}});
+ addEventListener('keydown',e=>{if(!on||e.target.closest('input,textarea'))return;if(e.key==='Escape')setOn(false);if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
+ window.__ink={strokes:()=>strokes().length,on:()=>on};
+ check();size();setOn(true)}
+
+{const bar=$('penBar'),g=$('penGrip');let sx,sy,ox,oy,dr=false;
+ const place=(x,y)=>{const w=bar.offsetWidth,h=bar.offsetHeight;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);bar.classList.add('moved');bar.style.left=x+'px';bar.style.top=y+'px'};
+ g.addEventListener('pointerdown',e=>{dr=true;g.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;e.preventDefault()});
+ g.addEventListener('pointermove',e=>{if(dr)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!dr)return;dr=false;try{localStorage.setItem('pct-wp-pen-pos',JSON.stringify([bar.offsetLeft,bar.offsetTop]))}catch(e){}};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+ $('openPen').addEventListener('click',()=>setTimeout(()=>{if(bar.hidden)return;let pos=null;try{pos=JSON.parse(localStorage.getItem('pct-wp-pen-pos')||'null')}catch(e){}if(pos)place(pos[0],pos[1])}));
+ addEventListener('resize',()=>{if(bar.classList.contains('moved'))place(bar.offsetLeft,bar.offsetTop)})}
+
+
+
+/* ===== السبورة الصغيرة (للمعلمة فقط) =====
+   لوحة على جنب الصفحة تُفتح وتُغلق، وفيها صفحات. قلم الآيباد والماوس يكتبان،
+   والإصبع يكتب أيضًا ما لم يُستعمل قلم الآيباد (فيُتجاهل لمس راحة اليد). تُحفظ في هذا الجهاز. */
+{const W=$('wb'),cv=$('wbCv'),ctx=cv.getContext('2d'),KEY='pct-wp-wb-v1';
+ let pages=[[]],pg=0,color='#1E2B45',wid=3,tool='pen',bg='grid',cur=null,aid=null,penSeen=false,cw=0,ch=0,dpr=1;
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.pages)&&d.pages.length){pages=d.pages;pg=Math.min(d.pg||0,pages.length-1);bg=d.bg||'grid'}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({pages,pg,bg}))}catch(e){}};
+ const S=()=>pages[pg];
+ function back(){ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,cw,ch);if(bg==='plain')return;ctx.strokeStyle=bg==='grid'?'#E3ECF6':'#DCE7F3';ctx.lineWidth=1;ctx.beginPath();
+  const g=bg==='grid'?28:40;for(let y=g;y<ch;y+=g){ctx.moveTo(0,y+.5);ctx.lineTo(cw,y+.5)}if(bg==='grid')for(let x=g;x<cw;x+=g){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,ch)}ctx.stroke()}
+ function line(s){const p=s.p;if(!p.length)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.globalAlpha=s.a||1;
+  ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);
+  for(let k=1;k<p.length-1;k++)ctx.quadraticCurveTo(p[k][0],p[k][1],(p[k][0]+p[k+1][0])/2,(p[k][1]+p[k+1][1])/2);if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);back();const a=S();a.filter(x=>x.a).forEach(line);a.filter(x=>!x.a).forEach(line);if(cur&&!cur.er)line(cur);$('wbPg').textContent=`${AR(pg+1)} / ${AR(pages.length)}`}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(devicePixelRatio||1,2);cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);full()}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;if(e.pointerType==='touch'&&penSeen)return;if(e.pointerType==='mouse'&&e.button!==0)return;if(aid!==null)return;
+  e.preventDefault();aid=e.pointerId;try{cv.setPointerCapture(aid)}catch(_){}if(tool==='er'){cur={er:1};erase(pos(e));return}cur=tool==='hl'?{c:'#FFD60A',w:22,a:.45,p:[pos(e)]}:{c:color,w:wid,p:[pos(e)]};ctx.setTransform(dpr,0,0,dpr,0,0);line(cur)});
+ function erase([x,y]){const a=S(),n=a.length;for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<14+a[j].w/2))a.splice(j,1);if(a.length!==n){full();cur.gone=1}}
+ cv.addEventListener('pointermove',e=>{if(e.pointerId!==aid||!cur)return;e.preventDefault();const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(cur.er){(ev.length?ev:[e]).forEach(x=>erase(pos(x)));return}const n0=cur.p.length;(ev.length?ev:[e]).forEach(x=>cur.p.push(pos(x)));
+  if(cur.a){full();return}ctx.setTransform(dpr,0,0,dpr,0,0);line({...cur,p:cur.p.slice(Math.max(0,n0-2))})});
+ const end=e=>{if(e.pointerId!==aid)return;aid=null;if(cur&&cur.er){if(cur.gone)save();cur=null;return}if(cur){S().push(cur);cur=null;full();save()}};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+ const bar=W.querySelector('.wbBar');
+ const mark=(sel,b)=>bar.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){color=b.dataset.c;tool='pen';mark('[data-c]',b);mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.w){wid=+b.dataset.w;mark('[data-w]',b);tool='pen';mark('[data-t]',bar.querySelector('[data-t="pen"]'))}
+  if(b.dataset.t){tool=b.dataset.t;mark('[data-t]',b)}
+  if(b.dataset.bg){bg=b.dataset.bg;mark('[data-bg]',b);full();save()}
+  const a=b.dataset.a;
+  if(a==='undo'){S().pop();full();save()}
+  if(a==='clear'){if(S().length){pages[pg]=[];full();save()}}
+  if(a==='new'){pages.push([]);pg=pages.length-1;full();save()}
+  if(a==='prev'&&pg>0){pg--;full();save()}
+  if(a==='next'&&pg<pages.length-1){pg++;full();save()}
+  if(a==='big'){W.classList.toggle('big');b.textContent=W.classList.contains('big')?'تصغير':'تكبير';side();requestAnimationFrame(size)}
+  if(a==='side'){if(!b.dataset.wasFree)W.classList.toggle('right');delete b.dataset.wasFree;side();requestAnimationFrame(size)}
+  if(a==='close')openWB(false)});
+ function side(){const R=W.classList.contains('right'),o=!W.hidden&&!W.classList.contains('big')&&!W.classList.contains('free');document.body.classList.toggle('wbL',o&&!R);document.body.classList.toggle('wbR',o&&R)}
+ function openWB(v){W.hidden=!v;$('openWB').setAttribute('aria-pressed',v);$('openWB').textContent=v?'إغلاق السبورة':'السبورة';side();if(v)requestAnimationFrame(size)}
+ $('openWB').addEventListener('click',()=>openWB(W.hidden));
+ addEventListener('resize',()=>{if(!W.hidden)size()});addEventListener('wb-resize',()=>{if(!W.hidden)size()});
+ mark('[data-bg]',bar.querySelector(`[data-bg="${bg}"]`));
+ addEventListener('keydown',e=>{if(W.hidden||e.target.closest('input,textarea'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();S().pop();full();save()}})}
+
+
+/* ===== قلم الآيباد يضغط الأزرار =====
+   أحيانًا لا يحوّل الآيباد لمسة القلم على زر إلى ضغطة، فنضغط الزر بأنفسنا عند رفع القلم. */
+{let pd=null,sup=0;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='pen'){pd=null;return}const b=e.target.closest&&e.target.closest('button');pd=b?{b,x:e.clientX,y:e.clientY}:null},true);
+ document.addEventListener('pointerup',e=>{if(e.pointerType!=='pen'||!pd)return;const{b,x,y}=pd;pd=null;if(b.disabled||b.dataset.nopen!==undefined||Math.hypot(e.clientX-x,e.clientY-y)>14)return;
+  const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||t.closest('button')!==b)return;sup=Date.now();b.click()},true);
+ document.addEventListener('click',e=>{if(sup&&e.isTrusted&&Date.now()-sup<600){e.preventDefault();e.stopImmediatePropagation();sup=0}},true)}
+
+/* السبورة: تحريك بالمقبض وتغيير الحجم من الزاوية */
+{const W=$('wb'),KP='pct-wp-wb-pos';
+ const fix=()=>{W.classList.add('free');document.body.classList.remove('wbL','wbR')};
+ const keep=()=>{try{localStorage.setItem(KP,JSON.stringify([W.style.left,W.style.top,W.style.width,W.style.height]))}catch(e){}};
+ function drag(h,mv){h.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const r=W.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   if(!W.classList.contains('free')){W.style.left=r.left+'px';W.style.top=r.top+'px';W.style.width=r.width+'px';W.style.height=r.height+'px';fix()}
+   W.classList.remove('big');try{h.setPointerCapture(e.pointerId)}catch(_){}
+   const m=ev=>{mv(r,ev.clientX-sx,ev.clientY-sy);window.dispatchEvent(new Event('wb-resize'))},u=()=>{h.removeEventListener('pointermove',m);h.removeEventListener('pointerup',u);h.removeEventListener('pointercancel',u);keep()};
+   h.addEventListener('pointermove',m);h.addEventListener('pointerup',u);h.addEventListener('pointercancel',u)})}
+ drag(W.querySelector('.wbGrip'),(r,dx,dy)=>{const h=Math.min(r.height,innerHeight-16);W.style.height=h+'px';W.style.left=Math.min(Math.max(0,r.left+dx),innerWidth-120)+'px';W.style.top=Math.min(Math.max(0,r.top+dy),innerHeight-h-8)+'px'});
+ drag(W.querySelector('.wbRs'),(r,dx,dy)=>{W.style.width=Math.min(Math.max(300,r.width+dx),innerWidth-r.left-8)+'px';W.style.height=Math.min(Math.max(240,r.height+dy),innerHeight-r.top-8)+'px'});
+ try{const p=JSON.parse(localStorage.getItem(KP)||'null');if(p&&p[0]){[W.style.left,W.style.top,W.style.width,W.style.height]=p;W.classList.add('free')}}catch(e){}
+ W.querySelector('[data-a="side"]').addEventListener('click',e=>{if(W.classList.contains('free')){e.currentTarget.dataset.wasFree=1;W.classList.remove('free');W.style.left=W.style.top=W.style.width=W.style.height='';try{localStorage.removeItem(KP)}catch(e){}}},true)}
+
+
+})();
+(function(){'use strict';
+const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
+const R=Math.PI/180,f=n=>n.toFixed(1);
+const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
+/* tools: calculator */
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+const CD=$('calc');
+function placeCalc(x,y){const w=CD.offsetWidth||300,h=CD.offsetHeight||420;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);CD.style.left=x+'px';CD.style.top=y+'px';return[x,y]}
+$('openCalc').addEventListener('click',()=>{if(CD.open){CD.close();return}CD.show();let pos=null;try{pos=JSON.parse(localStorage.getItem('pct-wp-calc-pos')||'null')}catch(e){}
+ if(pos)placeCalc(pos[0],pos[1]);else placeCalc(16,innerHeight-CD.offsetHeight-80)});
+{const hd=CD.querySelector('header');let sx,sy,ox,oy,drag=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=CD.offsetLeft;oy=CD.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(drag)placeCalc(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('pct-wp-calc-pos',JSON.stringify([CD.offsetLeft,CD.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(CD.open)placeCalc(CD.offsetLeft,CD.offsetTop)})}
+let cx='',justEq=false;
+const SY={'*':'×','/':'÷','-':'−'};
+const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
+function evalExpr(str){let i=0;const peek=()=>str[i];
+ const num=()=>{if(peek()==='('){i++;const v=add();if(peek()===')')i++;return v}
+  if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
+ const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
+ const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
+ const v=add();if(i<str.length)throw 0;return v}
+function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8).replace(/٫/g,'.')}
+function calcUpd(res){$('cEx').textContent=AR(show(cx)).replace(/٫/g,'.');if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
+function press(k){
+ if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
+ if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx)).replace(/٫/g,'.')+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
+ if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
+ if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
+ cx+=k;calcUpd()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+$('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*'};let k=e.key in m?m[e.key]:e.key;
+ k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BC]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
+
+
+const WD0=$('wheel');
+function placeW(x,y){const w=WD0.offsetWidth||340,h=WD0.offsetHeight||560;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),Math.max(4,innerHeight-h-4));WD0.style.left=x+'px';WD0.style.top=y+'px'}
+{const hd=WD0.querySelector('header');let sx,sy,ox,oy,dr=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dr=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=WD0.offsetLeft;oy=WD0.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(dr)placeW(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!dr)return;dr=false;try{localStorage.setItem('pct-wp-wheel-pos',JSON.stringify([WD0.offsetLeft,WD0.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end)}
+/* tools: name wheel */
+const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
+let names=CLASS.slice();try{const sv=JSON.parse(localStorage.getItem('pct-wp-wheel-names')||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}
+let rot=0,spinning=false;
+function drawWheel(){const g=$('wheelG'),n=names.length;
+ if(!n){g.innerHTML='<circle cx="150" cy="150" r="140" fill="#EEF4FB"/><text x="150" y="110" text-anchor="middle" style="font:700 16px Cairo,sans-serif;fill:#5A6780">أضيفي أسماء الطالبات</text>';return}
+ const s=360/n,P=a=>[150+140*Math.sin(a*R),150-140*Math.cos(a*R)];let h='';
+ names.forEach((nm,i)=>{const a0=i*s,a1=(i+1)*s,[x0,y0]=P(a0),[x1,y1]=P(a1);
+  h+=n===1?`<circle cx="150" cy="150" r="140" fill="${WCOL[0]}"/>`:`<path d="M150 150L${f(x0)} ${f(y0)}A140 140 0 ${s>180?1:0} 1 ${f(x1)} ${f(y1)}Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="2"/>`;
+  const m=a0+s/2,fs=n>24?10:n>14?12:14,label=nm.length>14?nm.slice(0,13)+'…':nm;
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.textContent=label;
+  h+=`<text transform="rotate(${f(m-90)} 150 150)" x="276" y="150" dy="5" text-anchor="end" style="direction:ltr;font:700 ${fs}px Cairo,Tahoma,sans-serif;fill:#1E2B45">${t.textContent.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</text>`});
+ g.innerHTML=h+'<circle cx="150" cy="150" r="140" fill="none" stroke="#1E2B45" stroke-width="3"/>'}
+function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('pct-wp-wheel-names',JSON.stringify(names))}catch(e){}drawWheel();$('winner').textContent=''}
+$('openWheel').addEventListener('click',()=>{const WD=$('wheel');if(WD.open){WD.close();return}$('names').value=names.join('\n');$('namesBox').open=!names.length;drawWheel();WD.show();let pos=null;try{pos=JSON.parse(localStorage.getItem('pct-wp-wheel-pos')||'null')}catch(e){}if(pos)placeW(pos[0],pos[1]);else placeW(innerWidth-WD.offsetWidth-16,80);});
+$('saveNames').addEventListener('click',saveNames);
+$('resetNames').addEventListener('click',()=>{names=CLASS.slice();try{localStorage.removeItem('pct-wp-wheel-names')}catch(e){}$('names').value=names.join('\n');drawWheel();$('winner').textContent=''});
+$('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('namesBox').open=true;$('names').focus();return}
+ spinning=true;$('winner').textContent='';rot+=360*5+Math.random()*360;$('wheelG').style.transform=`rotate(${rot}deg)`;
+ const done=()=>{spinning=false;const n=names.length,s=360/n,a=((360-rot%360)%360),i=Math.min(n-1,Math.floor(a/s)),w=names[i];
+  $('winner').textContent=w;
+  if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('pct-wp-wheel-names',JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(done,reduce?50:4300)});
+
+
+})();
+</script>
+<script>
+(()=>{const d=s=>decodeURIComponent(escape(atob(s))),N=d('2KMvINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmK'),S=d('2YXYqtmI2LPYt9ipINin2YTYs9mK2YQg2KfZhNi12LrZitix'),C=d('wqkg2KzZhdmK2Lkg2KfZhNit2YLZiNmCINmF2K3ZgdmI2LjYqSDigJQg2KMvINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmK');
+const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const g=`<svg xmlns='http://www.w3.org/2000/svg' width='340' height='200'><text x='170' y='100' transform='rotate(-22 170 100)' text-anchor='middle' font-family='Readex Pro,Tahoma,sans-serif' font-size='15' font-weight='600' fill='#221C46' fill-opacity='.075'>${e(N)} — ${e(S)}</text></svg>`;
+const w=document.createElement('div');w.id='mj-wm';w.setAttribute('aria-hidden','true');
+w.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:90;background-repeat:repeat;background-image:url("data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(g)))+'")';
+const r=document.createElement('div');r.id='mj-cr';r.textContent=C;
+r.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:70;pointer-events:none;text-align:center;font:600 11px/1.5 "Readex Pro",Tahoma,sans-serif;color:#625D80;background:rgba(246,244,255,.94);border-top:1px solid #E1DCF5;padding:4px 10px calc(4px + env(safe-area-inset-bottom,0px))';
+const st=document.createElement('style');st.textContent='body{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))!important}@media print{#mj-wm,#mj-cr{display:none!important}body{padding-bottom:0!important}}';
+const k=()=>{try{if(typeof APP==='object'&&APP){if(APP.teacher!==N)APP.teacher=N;if(APP.school!==S)APP.school=S}}catch(x){}
+ if(!document.head.contains(st))document.head.appendChild(st);
+ if(!document.body)return;if(!document.body.contains(w))document.body.appendChild(w);if(!document.body.contains(r))document.body.appendChild(r);
+ if(r.textContent!==C)r.textContent=C;if(w.style.display==='none'||r.style.display==='none'){w.style.display='';r.style.display=''}};
+k();new MutationObserver(k).observe(document.body,{childList:true});setInterval(k,2500);})();
+</script>
+</body>
+</html>
