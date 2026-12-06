@@ -78,6 +78,50 @@ input[type=number],select{width:100%;font:600 17px Tajawal,sans-serif;min-height
 table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
 @media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
 @media(prefers-reduced-motion:no-preference){.fig polygon{transition:all .25s ease}}
+
+body{padding-bottom:150px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(94vw,380px);width:100%;box-shadow:0 30px 60px -20px rgba(40,50,90,.35);color:var(--ink);background:var(--card)}
+dialog::backdrop{background:rgba(20,30,60,.25)}
+.dlg{padding:14px;display:flex;flex-direction:column;gap:10px}
+.dlg header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dlg h3{margin:0;font:700 22px "Reem Kufi",Tajawal,sans-serif}
+.x{min-width:44px;min-height:44px;font-size:24px;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:10px}
+.dock{position:fixed;right:12px;bottom:84px;z-index:70;display:flex;flex-direction:column;gap:8px}
+.dk{font:800 16px Tajawal,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 8px 20px -10px #6f86f788}
+.dk:hover{border-color:var(--c)}
+#calc{position:fixed;margin:0;inset:auto;width:300px;max-width:92vw;z-index:80;border:2px solid var(--line)}
+#calc .dlg{padding:12px;gap:8px}
+#calc header{cursor:move;touch-action:none;user-select:none;background:#f1f6fd;border-radius:12px;padding:4px 4px 4px 10px}
+#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 13px Tajawal,sans-serif;color:var(--mute)}
+.screen{background:#f1f6fd;border-radius:14px;padding:10px 14px;direction:ltr;text-align:left;min-height:70px;display:flex;flex-direction:column;justify-content:flex-end}
+.screen .cxl,.screen .rs{unicode-bidi:bidi-override;direction:ltr;margin:0;word-break:break-all}
+.screen .cxl{font:600 16px Tajawal,sans-serif;color:var(--mute);min-height:22px}
+.screen .rs{font:800 28px Tajawal,sans-serif}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;direction:ltr}
+.keys button{font:800 20px Tajawal,sans-serif;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.keys .op{background:#eef1ff}.keys .clr{background:#fff1e0}.keys .eqk{background:var(--c);color:#fff;border-color:var(--c)}
+.wheelBox{position:relative;width:100%;max-width:320px;margin:6px auto}
+.wheelBox svg{width:100%;height:auto;display:block}
+#wheelG{transition:transform 4.2s cubic-bezier(.17,.67,.12,1);transform-origin:150px 150px}
+@media(prefers-reduced-motion:reduce){#wheelG{transition-duration:.01s}}
+.pin{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid #f08a24;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));z-index:2}
+.winner{font:800 24px Tajawal,sans-serif;text-align:center;min-height:36px;color:#c25e00;margin:0}
+.wbtn{font:800 17px Tajawal,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--c);color:#fff;cursor:pointer}
+#names{width:100%;min-height:120px;font:600 16px Tajawal,sans-serif;padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+/* pen toolbar: centred at the bottom, right-to-left order */
+#penLayer{position:absolute;top:0;left:0;z-index:50;pointer-events:none;touch-action:auto}
+#penLayer.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+#penBar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);z-index:60;display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:8px 10px;box-shadow:0 10px 30px rgba(40,50,90,.2);direction:rtl;font-family:Tajawal,sans-serif}
+#penBar button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-width:44px;height:44px;padding:0 10px;font:800 15px Tajawal,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#penBar button.on{background:var(--c);border-color:var(--c);color:#fff}
+#penBar button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#penBar .sw{width:32px;min-width:32px;height:32px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+#penBar .sw.on{box-shadow:0 0 0 3px var(--c)}
+#penBar .sep{width:2px;height:30px;background:var(--line);margin:0 2px}
+#penBar .tools{display:none;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:thin}
+#penBar .tools>*{flex:none}
+#penBar.open .tools{display:flex}
+@media print{#penBar,.dock,dialog{display:none!important}}
 </style>
 </head>
 <body>
@@ -216,10 +260,49 @@ table{width:100%;border-collapse:collapse;direction:ltr}th,td{padding:8px;border
 <footer class="rights">© 2026 جميع الحقوق محفوظة — تصميم وإعداد معلمة الرياضيات أ/ لطفيه الطلحي — متوسطة السيل الصغير، إدارة تعليم الطائف</footer>
 </div>
 
+<div class="dock" id="dock"><button type="button" class="dk" id="openCalc">الحاسبة</button><button type="button" class="dk" id="openWheel">عجلة الأسماء</button></div>
+<dialog id="calc"><div class="dlg">
+<header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
+<div class="keys" id="keys">
+<button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
+<button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
+<button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
+<button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
+<button type="button" data-k="0">٠</button><button type="button" data-k=".">٫</button><button type="button" data-k="180">١٨٠</button><button type="button" class="eqk" data-k="=">=</button>
+</div></div></dialog>
+<dialog id="wheel"><div class="dlg">
+<header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#243447" stroke-width="3"/></svg></div>
+<p class="winner" id="winner" aria-live="polite"></p>
+<div class="row" style="justify-content:center"><button type="button" class="wbtn" id="spin">لفّي العجلة</button><label style="display:flex;gap:6px;align-items:center;font-weight:700;min-height:44px"><input type="checkbox" id="rmPick"> احذفي الاسم بعد اختياره</label></div>
+<details id="namesBox"><summary style="font-weight:700;min-height:40px;cursor:pointer">أسماء الطالبات</summary><p class="note">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" class="go" id="saveNames">حفظ الأسماء</button><button type="button" class="go alt" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
+</div></dialog>
+<canvas id="penLayer"></canvas>
+<div id="penBar" role="toolbar" aria-label="أدوات القلم">
+  <button id="penToggle" title="القلم"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>القلم</span></button>
+  <div class="tools">
+    <span class="sep"></span>
+    <button class="sw on" data-c="#2d2350" style="background:#2d2350" aria-label="أسود"></button>
+    <button class="sw" data-c="#1d6fd1" style="background:#1d6fd1" aria-label="أزرق"></button>
+    <button class="sw" data-c="#f0436a" style="background:#f0436a" aria-label="أحمر"></button>
+    <button class="sw" data-c="#12b886" style="background:#12b886" aria-label="أخضر"></button>
+    <button class="sw" data-c="#ff9f1a" style="background:#ff9f1a" aria-label="برتقالي"></button>
+    <span class="sep"></span>
+    <button data-t="pen" class="on" title="قلم رفيع"><svg viewBox="0 0 24 24"><path d="M5 19c4-6 9-11 14-14"/></svg>رفيع</button>
+    <button data-t="thick" title="قلم عريض"><svg viewBox="0 0 24 24" style="stroke-width:4.5"><path d="M5 19c4-6 9-11 14-14"/></svg>عريض</button>
+    <button data-t="hl" title="تظليل"><svg viewBox="0 0 24 24"><path d="M4 18h16" style="stroke-width:6;opacity:.45"/><path d="M9 14l7-9 3 2-7 9z"/></svg>تظليل</button>
+    <button data-t="er" title="المسّاحة"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4 15l8-9 7 6-7 8H9z"/></svg>مسّاحة</button>
+    <span class="sep"></span>
+    <button id="penMode" title="قلم آبل يكتب دائمًا. اختاري هل يكتب الإصبع أيضًا أم يتحكم في الصفحة"><svg viewBox="0 0 24 24"><path d="M8 13V5a2 2 0 014 0v6"/><path d="M12 11V9a2 2 0 014 0v3"/><path d="M16 12a2 2 0 014 0v3a6 6 0 01-6 6h-2a6 6 0 01-5-3l-2-4a2 2 0 013-2l2 2"/></svg><span>الإصبع يتحكّم</span></button>
+    <button id="penUndo" title="تراجع"><svg viewBox="0 0 24 24"><path d="M9 7l-5 4 5 4"/><path d="M4 11h10a6 6 0 010 12h-3"/></svg>تراجع</button>
+    <button id="penClear" title="مسح الكل"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>مسح الكل</button>
+  </div>
+</div>
 <script>
 {
 const AR='٠١٢٣٤٥٦٧٨٩';
-const toA=s=>s.replace(/(\d)\.(\d)/g,'$1,$2').replace(/\d/g,d=>AR[d]);
+const toA=s=>s.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/\d/g,d=>AR[d]);
 const W2=s=>{s=String(s).trim().replace(/^(.*[0-9٠-٩])\s*[-−]$/,'-$1').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٫,]/g,'.');return s===''?NaN:Number(s)};
 const arAll=n=>{const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){const pt=t.parentNode&&t.parentNode.nodeName;if(pt==='SCRIPT'||pt==='STYLE')continue;const v=toA(t.data);if(v!==t.data)t.data=v}};
 new MutationObserver(()=>arAll(document.body)).observe(document.body,{childList:true,subtree:true,characterData:true});
@@ -383,6 +466,130 @@ const dro=new ResizeObserver(()=>dDraw(true));dro.observe(dsv);dDraw();
 newQ();draw();
 }
 </script>
+<script>
+{
+/* helpers for the tools block */
+const $=id=>document.getElementById(id);
+const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/\./g,'٫');
+const EN=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const f=x=>(+x.toFixed(2)).toString(),R=Math.PI/180;
+
+/* pen toolbar: writes over the page, stroke list kept per tab */
+const cv=$('penLayer'),bar=$('penBar'),ctx=cv.getContext('2d');
+const store={};let on=false,color='#2d2350',tool='pen',cur=null,key='',W=0,H=0,dpr=1,fingerDraws=false,penId=null;
+const keyNow=()=>(document.querySelector('.panel.on')||{}).id||'page';
+const strokes=()=>store[key]||(store[key]=[]);
+function size(){
+  cv.style.width='0px';cv.style.height='0px';
+  const w=Math.max(document.documentElement.scrollWidth,innerWidth),h=Math.max(document.documentElement.scrollHeight,innerHeight);
+  if(w!==W||h!==H){W=w;H=h;dpr=Math.min(window.devicePixelRatio||1,Math.sqrt(16e6/(w*h)));cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  cv.style.width=W+'px';cv.style.height=H+'px';redraw();
+}
+function line(s){
+  if(s.p.length<1)return;ctx.save();ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=s.a;
+  ctx.beginPath();const p=s.p;ctx.moveTo(p[0][0],p[0][1]);
+  if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);
+  for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;ctx.quadraticCurveTo(p[k][0],p[k][1],mx,my)}
+  if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore();
+}
+function redraw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);strokes().forEach(line);if(cur&&cur.p)line(cur)}
+function check(){const k=keyNow();if(k!==key){key=k;cur=null;redraw()}}
+setInterval(()=>{check();const w=Math.max(document.documentElement.scrollWidth,innerWidth),h=Math.max(document.documentElement.scrollHeight,innerHeight);if(Math.abs(h-H)>2||Math.abs(w-W)>2)size()},300);
+addEventListener('resize',size);
+const pos=e=>[e.pageX,e.pageY];
+function erase(x,y){const r=18,a=strokes();for(let j=a.length-1;j>=0;j--){if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<r+a[j].w/2))a.splice(j,1)}redraw()}
+function start(e){check();const [x,y]=pos(e);if(tool==='er'){erase(x,y);cur={er:1};return}
+  cur={c:color,w:tool==='thick'?9:tool==='hl'?22:4,a:tool==='hl'?.35:1,p:[[x,y]]};redraw()}
+function move(e){if(!cur)return;if(cur.er){const[x,y]=pos(e);erase(x,y);return}let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];evs.forEach(ev=>cur.p.push(pos(ev)));redraw()}
+const end=()=>{if(cur&&!cur.er&&cur.p.length)strokes().push(cur);cur=null;redraw()};
+cv.addEventListener('pointerdown',e=>{if(!on||!fingerDraws)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}start(e)});
+cv.addEventListener('pointermove',e=>{if(!on||!cur)return;e.preventDefault();move(e)});
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+const isPen=e=>e.pointerType==='pen';
+document.addEventListener('pointerdown',e=>{if(!on||fingerDraws||!isPen(e)||bar.contains(e.target))return;e.preventDefault();e.stopPropagation();penId=e.pointerId;start(e)},true);
+document.addEventListener('pointermove',e=>{if(penId===null||e.pointerId!==penId)return;e.preventDefault();e.stopPropagation();move(e)},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(penId===null||e.pointerId!==penId)return;e.stopPropagation();penId=null;end()},true));
+const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+['touchstart','touchmove'].forEach(t=>document.addEventListener(t,e=>{if(on&&!fingerDraws&&stylus(e)&&!bar.contains(e.target))e.preventDefault()},{passive:false,capture:true}));
+document.addEventListener('click',e=>{if(on&&!fingerDraws&&e.pointerType==='pen'&&!bar.contains(e.target)){e.preventDefault();e.stopPropagation()}},true);
+function modeLabel(){const b=$('penMode');b.classList.toggle('on',fingerDraws);b.querySelector('span').textContent=fingerDraws?'الإصبع يكتب':'الإصبع يتحكّم'}
+function setOn(v){on=v;cv.classList.toggle('on',on&&fingerDraws);bar.classList.toggle('open',on);$('penToggle').classList.toggle('on',on);
+  $('penToggle').querySelector('span').textContent=on?'إيقاف القلم':'القلم';size()}
+$('penToggle').onclick=()=>setOn(!on);
+$('penMode').onclick=()=>{fingerDraws=!fingerDraws;cv.classList.toggle('on',on&&fingerDraws);modeLabel()};modeLabel();
+bar.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{color=b.dataset.c;bar.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));if(tool==='er')pick('pen')});
+function pick(t){tool=t;bar.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x.dataset.t===t))}
+bar.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(b.dataset.t));
+$('penUndo').onclick=()=>{strokes().pop();redraw()};
+$('penClear').onclick=()=>{store[key]=[];redraw()};
+key=keyNow();size();
+
+/* dialogs */
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+
+/* calculator (floating, draggable, remembers its place) */
+const CD=$('calc');
+function placeCalc(x,y){const w=CD.offsetWidth||300,h=CD.offsetHeight||420;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);CD.style.left=x+'px';CD.style.top=y+'px';return[x,y]}
+$('openCalc').addEventListener('click',()=>{if(CD.open){CD.close();return}CD.show();let p=null;try{p=JSON.parse(localStorage.getItem('pyth-calc-pos')||'null')}catch(e){}
+ if(p)placeCalc(p[0],p[1]);else placeCalc(12,innerHeight-CD.offsetHeight-150)});
+{const hd=CD.querySelector('header');let sx,sy,ox,oy,drag=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=CD.offsetLeft;oy=CD.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(drag)placeCalc(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('pyth-calc-pos',JSON.stringify([CD.offsetLeft,CD.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(CD.open)placeCalc(CD.offsetLeft,CD.offsetTop)})}
+let cx='',justEq=false;
+const SY={'*':'×','/':'÷','-':'−'};
+const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
+function evalExpr(str){let i=0;const peek=()=>str[i];
+ const num=()=>{if(peek()==='('){i++;const v=add();if(peek()===')')i++;return v}
+  if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
+ const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
+ const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
+ const v=add();if(i<str.length)throw 0;return v}
+function fmtR(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8)}
+function calcUpd(res){$('cEx').textContent=AR(show(cx));if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmtR(evalExpr(cx)):'٠'}catch(e){}}}
+function press(k){
+ if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
+ if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx))+' =';$('cRs').textContent=fmtR(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
+ if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
+ if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
+ cx+=k;calcUpd()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+$('calc').addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*'};let k=e.key in m?m[e.key]:e.key;
+ k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BC]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
+
+/* name wheel (same class list and storage as the angles lab) */
+const WCOL=['#FFD6A5','#CDEAC0','#BDE0FE','#E4C1F9','#FFF1A8','#FFC8DD','#B9FBC0','#D0E1F9'];
+const CLASS=['تالا ع','تالا م','تالين','جمانه','جوانا','حور','ديم','ديما','ربا','ربى','رغد','ريفال','رينا','علياء','عليشا','غدير','غنى ف','غنى م','فيروز','لمى','وضحى'];
+let names=CLASS.slice();try{const sv=JSON.parse(localStorage.getItem('angles-wheel-names')||'null');if(Array.isArray(sv)&&sv.length)names=sv}catch(e){}
+let rot=0,spinning=false;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function drawWheel(){const g=$('wheelG'),n=names.length;
+ if(!n){g.innerHTML='<circle cx="150" cy="150" r="140" fill="#f1f6fd"/><text x="150" y="150" text-anchor="middle" style="font:700 16px Tajawal,sans-serif;fill:#5d7088">أضيفي أسماء الطالبات</text>';return}
+ const s=360/n,P=a=>[150+140*Math.sin(a*R),150-140*Math.cos(a*R)];let h='';
+ names.forEach((nm,i)=>{const a0=i*s,a1=(i+1)*s,[x0,y0]=P(a0),[x1,y1]=P(a1);
+  h+=n===1?`<circle cx="150" cy="150" r="140" fill="${WCOL[0]}"/>`:`<path d="M150 150L${f(x0)} ${f(y0)}A140 140 0 ${s>180?1:0} 1 ${f(x1)} ${f(y1)}Z" fill="${WCOL[i%WCOL.length]}" stroke="#fff" stroke-width="2"/>`;
+  const m=a0+s/2,fs=n>24?10:n>14?12:14,label=nm.length>14?nm.slice(0,13)+'…':nm;
+  h+=`<text transform="rotate(${f(m-90)} 150 150)" x="276" y="150" dy="5" text-anchor="end" style="direction:ltr;font:700 ${fs}px Tajawal,Tahoma,sans-serif;fill:#243447">${esc(label)}</text>`});
+ g.innerHTML=h+'<circle cx="150" cy="150" r="140" fill="none" stroke="#243447" stroke-width="3"/>'}
+function saveNames(){names=$('names').value.split('\n').map(x=>x.trim()).filter(Boolean);try{localStorage.setItem('angles-wheel-names',JSON.stringify(names))}catch(e){}drawWheel();$('winner').textContent=''}
+$('openWheel').addEventListener('click',()=>{$('names').value=names.join('\n');$('namesBox').open=!names.length;drawWheel();$('wheel').showModal()});
+$('saveNames').addEventListener('click',saveNames);
+$('resetNames').addEventListener('click',()=>{names=CLASS.slice();try{localStorage.removeItem('angles-wheel-names')}catch(e){}$('names').value=names.join('\n');drawWheel();$('winner').textContent=''});
+$('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('namesBox').open=true;$('names').focus();return}
+ spinning=true;$('winner').textContent='';rot+=360*5+Math.random()*360;$('wheelG').style.transform=`rotate(${rot}deg)`;
+ const done=()=>{spinning=false;const n=names.length,s=360/n,a=((360-rot%360)%360),i=Math.min(n-1,Math.floor(a/s)),w=names[i];
+  $('winner').textContent=w;
+  if($('rmPick').checked){setTimeout(()=>{names.splice(i,1);try{localStorage.setItem('angles-wheel-names',JSON.stringify(names))}catch(e){}$('names').value=names.join('\n');drawWheel()},1400)}};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(done,reduce?50:4300)});
+drawWheel();
+}
+</script>
+
 <script>
 (()=>{const d=s=>decodeURIComponent(escape(atob(s))),N=d('2KMvINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmK'),S=d('2YXYqtmI2LPYt9ipINin2YTYs9mK2YQg2KfZhNi12LrZitix'),C=d('wqkg2KzZhdmK2Lkg2KfZhNit2YLZiNmCINmF2K3ZgdmI2LjYqSDigJQg2KMvINmE2LfZgdmK2Ycg2KfZhNi32YTYrdmK');
 const e=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
